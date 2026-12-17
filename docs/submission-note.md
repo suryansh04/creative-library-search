@@ -27,7 +27,7 @@ I made the decisions and checked the work at each milestone.
 
 | Item | Cost |
 | --- | --- |
-| Tag 1,000 creatives | **About $0.56**, one time |
+| Tag 1,000 creatives | **About $0.60**, one time |
 | 1,000 searches | About $0.32 |
 | Google Drive and SQLite | Free |
 

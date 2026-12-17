@@ -62,7 +62,7 @@ Tested with 11 images: 8 Scaler samples and 3 images that I made with ChatGPT.
 | 3 harder searches, such as "For people who are scared of coding" | **1 of 3** in the first run. 2, 1, 2 and 1 of 3 in the last version |
 | Tags | 99 of 99 checked tags were correct |
 | Time from upload to "ready to search" | 14 and 36 seconds in two uploads |
-| Cost to tag 1,000 creatives | **About $0.56** |
+| Cost to tag 1,000 creatives | **About $0.60** |
 | Cost of 1,000 searches | About $0.32 |
 
 The searches, the correct answers and the saved outputs are in [`backend/evaluation`](backend/evaluation).
