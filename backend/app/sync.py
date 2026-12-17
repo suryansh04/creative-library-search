@@ -11,7 +11,7 @@ from app.claude import ClaudeAnswer, ClaudeAnswerError
 from app.config import MAX_TAG_ATTEMPTS
 from app.database import Database
 from app.dates import find_class_date, find_file_date
-from app.drive import DriveFile, DriveFolder
+from app.drive import DriveFile, DriveFileError, DriveFolder
 from app.images import ImageError, make_claude_copy, measure_shape, open_image, save_thumbnail
 from app.models import Creative, ImageTags
 
@@ -32,21 +32,16 @@ class LibrarySync:
             saved = self.database.find_file(file.file_id)
             if _needs_tags(file, saved):
                 self._tag_file(file)
-            elif saved["creative"] and saved["name"] != file.name:
-                self._rename(file, Creative.model_validate_json(saved["creative"]))
-
-    def _rename(self, file: DriveFile, creative: Creative) -> None:
-        renamed = creative.model_copy(update={"name": file.name})
-        self.database.save_creative(renamed, file.content_hash)
+            elif saved["name"] != file.name:
+                self.database.rename_file(file.file_id, file.name)
 
     def _tag_file(self, file: DriveFile) -> None:
         # Only a problem with this one image counts as a failed try. If Drive or Claude is down,
         # the error stops this check, and the next check tries again.
-        content = self.folder.download(file.file_id)
         try:
-            image = open_image(content)
+            image = open_image(self.folder.download(file.file_id))
             answer = self.tag_image(make_claude_copy(image))
-        except (ImageError, ClaudeAnswerError) as error:
+        except (DriveFileError, ImageError, ClaudeAnswerError) as error:
             logger.warning("Could not tag %s: %s", file.name, error)
             self.database.save_failure(file.file_id, file.name, file.content_hash, str(error))
             return

@@ -4,7 +4,7 @@ import pytest
 
 from app.claude import ClaudeAnswer, ClaudeAnswerError, ClaudeUnavailableError
 from app.database import Database
-from app.drive import DriveFile
+from app.drive import DriveError, DriveFile, DriveFileError
 from app.sync import LibrarySync
 from tests.conftest import make_tags
 from tests.test_images import make_png
@@ -127,6 +127,45 @@ def test_one_bad_image_does_not_block_the_next(sync, folder, monkeypatch):
     monkeypatch.setattr(folder, "download", lambda id: b"broken" if id == "1" else good_image)
     sync.run()
     assert [creative.name for creative in sync.database.list_creatives()] == ["good.png"]
+
+
+def test_one_locked_file_does_not_block_the_next(sync, folder, monkeypatch):
+    folder.add("locked.png", file_id="1")
+    folder.add("good.png", file_id="2")
+
+    def download(file_id):
+        if file_id == "1":
+            raise DriveFileError("no download")
+        return make_png((100, 100))
+
+    monkeypatch.setattr(folder, "download", download)
+    sync.run()
+    assert [creative.name for creative in sync.database.list_creatives()] == ["good.png"]
+    assert sync.database.list_failures() == [{"name": "locked.png", "error": "no download"}]
+
+
+def test_drive_failure_does_not_count_as_a_try(sync, folder, monkeypatch):
+    folder.add("image.png")
+    with monkeypatch.context() as broken:
+        broken.setattr(
+            folder, "download", lambda file_id: (_ for _ in ()).throw(DriveError("down"))
+        )
+        for _ in range(5):
+            with pytest.raises(DriveError):
+                sync.run()
+    sync.run()
+    assert len(sync.database.list_creatives()) == 1
+
+
+def test_failed_image_shows_its_new_name(sync, folder, tagger):
+    folder.add("old.png")
+    tagger.error = ClaudeAnswerError("no answer")
+    for _ in range(3):
+        sync.run()
+    folder.add("new.png")
+    sync.run()
+    assert sync.database.list_failures() == [{"name": "new.png", "error": "no answer"}]
+    assert tagger.calls == 3
 
 
 def test_service_failure_does_not_count_as_a_try(sync, folder, tagger):

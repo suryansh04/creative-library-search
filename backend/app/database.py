@@ -86,6 +86,15 @@ class Database:
                 (file_id, name, content_hash, error),
             )
 
+    def rename_file(self, file_id: str, name: str) -> None:
+        """Change the name in both places. A failed image has no creative, so that stays empty."""
+        with self._connect() as connection:
+            connection.execute(
+                "UPDATE files SET name = ?, creative = json_set(creative, '$.name', ?) "
+                "WHERE file_id = ?",
+                (name, name, file_id),
+            )
+
     def reset_failures(self) -> None:
         with self._connect() as connection:
             connection.execute("UPDATE files SET attempts = 0 WHERE error IS NOT NULL")

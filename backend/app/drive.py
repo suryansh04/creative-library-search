@@ -7,6 +7,7 @@ from google.auth.exceptions import GoogleAuthError
 from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import Error as GoogleApiError
+from googleapiclient.errors import HttpError
 from httplib2 import HttpLib2Error
 from pydantic import BaseModel, Field
 
@@ -17,6 +18,10 @@ FILE_FIELDS = "id, name, webViewLink, createdTime, modifiedTime, md5Checksum"
 
 class DriveError(Exception):
     """Google Drive did not give us what we asked for."""
+
+
+class DriveFileError(Exception):
+    """Drive works, but it does not let us download this one file."""
 
 
 class DriveFile(BaseModel):
@@ -46,16 +51,30 @@ class DriveFolder:
         )
         images: list[DriveFile] = []
         while request is not None:
-            response = _run(request)
+            response = _send_request(request)
             images += [DriveFile.model_validate(file) for file in response["files"]]
             request = self._files.list_next(request, response)
         return images
 
     def download(self, file_id: str) -> bytes:
-        return _run(self._files.get_media(fileId=file_id, supportsAllDrives=True))
+        try:
+            return _send_request(self._files.get_media(fileId=file_id, supportsAllDrives=True))
+        except DriveError as error:
+            if _is_file_problem(error.__cause__):
+                raise DriveFileError(f"Cannot download the file: {error}") from error
+            raise
 
 
-def _run(request):
+def _is_file_problem(error: BaseException | None) -> bool:
+    # Google also uses 403 when the app sends too many requests. That is not a file problem.
+    return (
+        isinstance(error, HttpError)
+        and error.status_code in (403, 404)
+        and "LimitExceeded" not in str(error)
+    )
+
+
+def _send_request(request):
     try:
         return request.execute(num_retries=2)
     except (GoogleApiError, GoogleAuthError, HttpLib2Error, OSError) as error:
