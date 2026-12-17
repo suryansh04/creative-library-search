@@ -5,7 +5,7 @@ import { CreativeCard, findCardPlaces } from "@/components/CreativeCard"
 import { CreativeDialog } from "@/components/CreativeDialog"
 import { CreativeGrid, LoadingGrid } from "@/components/CreativeGrid"
 import { SearchBar } from "@/components/SearchBar"
-import { SearchOrbit } from "@/components/SearchOrbit"
+import { MAX_MOVING_IMAGES, SearchOrbit } from "@/components/SearchOrbit"
 import { Message, SearchSummary } from "@/components/SearchSummary"
 import { StatusLine } from "@/components/StatusLine"
 import { Suggestions } from "@/components/Suggestions"
@@ -14,21 +14,28 @@ import { useSearch } from "@/hooks/useSearch"
 import type { CloseResult, Creative } from "@/lib/api"
 import { findCommonTags } from "@/lib/suggestions"
 
+/** The images that move in the search animation, and where each card was when the search started. */
+type Orbit = { images: Creative[]; startPlaces: Map<string, DOMRect> }
+
 export function App() {
   const { creatives, status, isOffline } = useLibrary()
   const { state, search, clear } = useSearch()
   const [sentence, setSentence] = useState("")
-  // The places of the images when a search starts. Null when there is no animation.
-  const [startPlaces, setStartPlaces] = useState<Map<string, DOMRect> | null>(null)
+  // Null when there is no animation.
+  const [orbit, setOrbit] = useState<Orbit | null>(null)
   const prefersLessMotion = useReducedMotion()
   const [openCreative, setOpenCreative] = useState<Creative | null>(null)
 
   function searchFor(newSentence: string) {
     setSentence(newSentence)
-    if (!prefersLessMotion) {
-      // There are no cards while a search runs. Then keep the places from before.
+    if (!prefersLessMotion && creatives?.length) {
       const places = findCardPlaces()
-      if (places.size > 0 || !startPlaces) setStartPlaces(places)
+      setOrbit((current) => ({
+        // A new image from Drive must not change the wheel while it turns.
+        images: current?.images ?? creatives.slice(0, MAX_MOVING_IMAGES),
+        // There are no cards while a search runs. Then keep the places from before.
+        startPlaces: current && places.size === 0 ? current.startPlaces : places,
+      }))
     }
     search(newSentence)
   }
@@ -46,7 +53,7 @@ export function App() {
             key={creative.file_id}
             creative={creative}
             notMatched={notMatched}
-            isImageHidden={startPlaces !== null}
+            isImageHidden={orbit?.images.some((image) => image.file_id === creative.file_id) ?? false}
             onOpen={() => setOpenCreative(creative)}
           />
         ))}
@@ -56,7 +63,7 @@ export function App() {
 
   function showContent() {
     if (state.step === "searching") {
-      if (!startPlaces) return <LoadingGrid />
+      if (!orbit) return <LoadingGrid />
       return (
         <p
           role="status"
@@ -89,7 +96,7 @@ export function App() {
     <div className="mx-auto max-w-[1800px] overflow-x-clip px-5 pb-16 sm:px-10 lg:pr-24 lg:pl-28">
       <p
         className={`fixed top-1/2 left-9 hidden -translate-y-1/2 rotate-180 text-2xl font-semibold tracking-tight text-muted-foreground transition-opacity duration-500 [writing-mode:vertical-rl] lg:block ${
-          startPlaces ? "opacity-0" : ""
+          orbit ? "opacity-0" : ""
         }`}
       >
         creative library
@@ -110,12 +117,12 @@ export function App() {
           <Suggestions suggestions={findCommonTags(creatives ?? [])} onPick={searchFor} />
         )}
         {showContent()}
-        {startPlaces && creatives && (
+        {orbit && (
           <SearchOrbit
-            creatives={creatives}
-            startPlaces={startPlaces}
+            creatives={orbit.images}
+            startPlaces={orbit.startPlaces}
             isSearching={state.step === "searching"}
-            onSettled={() => setStartPlaces(null)}
+            onSettled={() => setOrbit(null)}
           />
         )}
       </main>

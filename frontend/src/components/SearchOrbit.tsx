@@ -20,7 +20,7 @@ import {
 } from "@/lib/orbit"
 
 // Only these images can move between the cards and the wheel. Copies of them fill the wheel.
-const MAX_MOVING_IMAGES = 24
+export const MAX_MOVING_IMAGES = 24
 const GATHER_STIFFNESS = 7
 const SETTLE_STIFFNESS = 12
 const LEAVE_STIFFNESS = 14
@@ -46,6 +46,7 @@ type Tile = {
 }
 
 type Props = {
+  /** The images that can move to a card. There is at least one. */
   creatives: Creative[]
   /** Where each card was on the screen when the last search started. */
   startPlaces: Map<string, DOMRect>
@@ -58,8 +59,7 @@ type Props = {
  * card grows into the place of that card, and the other images move out and fade.
  */
 export function SearchOrbit({ creatives, startPlaces, isSearching, onSettled }: Props) {
-  // A new image from Drive must not change the wheel during a search.
-  const [tiles] = useState(() => createTiles(creatives.slice(0, MAX_MOVING_IMAGES), startPlaces))
+  const [tiles] = useState(() => createTiles(creatives, startPlaces))
   const stageElement = useRef<HTMLDivElement>(null)
   const images = useRef<(HTMLImageElement | null)[]>([])
   const phase = useRef({ isSearching, startedAt: 0 })
