@@ -1,5 +1,5 @@
 import { X } from "lucide-react"
-import type { FormEvent } from "react"
+import { useRef, type FormEvent } from "react"
 
 import { Input } from "@/components/watermelon-ui/input"
 
@@ -21,15 +21,24 @@ type Props = {
 }
 
 export function SearchBar({ sentence, isSearching, onChange, onSearch, onClear }: Props) {
+  const input = useRef<HTMLInputElement>(null)
+
   function submit(event: FormEvent) {
     event.preventDefault()
     const trimmed = sentence.trim()
     if (trimmed.length >= MIN_LENGTH) onSearch(trimmed)
   }
 
+  function clear() {
+    onClear()
+    // The clear button goes away, so put the cursor back in the search box.
+    input.current?.focus()
+  }
+
   return (
     <form role="search" onSubmit={submit} className="group relative">
       <Input
+        ref={input}
         autoFocus
         aria-label="Search my creatives"
         placeholder="Search my creatives..."
@@ -51,7 +60,7 @@ export function SearchBar({ sentence, isSearching, onChange, onSearch, onClear }
           <button
             type="button"
             aria-label="Clear the search"
-            onClick={onClear}
+            onClick={clear}
             className="rounded-full p-1 text-muted-foreground hover:text-foreground"
           >
             <X className="size-5" />
