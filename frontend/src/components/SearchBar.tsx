@@ -26,7 +26,8 @@ export function SearchBar({ sentence, isSearching, onChange, onSearch, onClear }
   function submit(event: FormEvent) {
     event.preventDefault()
     const trimmed = sentence.trim()
-    if (trimmed.length >= MIN_LENGTH) onSearch(trimmed)
+    // The backend counts an emoji as one character. "length" counts it as two.
+    if ([...trimmed].length >= MIN_LENGTH) onSearch(trimmed)
   }
 
   function clear() {
