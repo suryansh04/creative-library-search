@@ -8,12 +8,11 @@ from functools import partial
 from threading import Event, Thread
 from typing import Annotated
 
-import anthropic
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, StringConstraints
 
-from app.claude import ClaudeAnswerError, ClaudeUnavailable
+from app.claude import ClaudeAnswerError, ClaudeUnavailableError, create_client
 from app.config import (
     CHECK_INTERVAL_SECONDS,
     DATABASE_PATH,
@@ -31,6 +30,12 @@ from app.tagger import tag_image
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger(__name__)
+
+
+# Spaces do not count, so that an empty search never goes to Claude.
+SearchSentence = Annotated[
+    str, StringConstraints(strip_whitespace=True, min_length=2, max_length=300)
+]
 
 
 class Status(BaseModel):
@@ -59,7 +64,7 @@ def check_folder_until_stopped(sync: LibrarySync, status: Status, stop: Event) -
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings = load_settings()
-    client = anthropic.Anthropic(api_key=settings.anthropic_api_key.get_secret_value())
+    client = create_client(settings.anthropic_api_key.get_secret_value())
     database = Database(DATABASE_PATH)
     database.reset_failures()
     sync = LibrarySync(
@@ -85,10 +90,10 @@ app = FastAPI(title="Creative Library Search", lifespan=lifespan)
 
 
 @app.get("/api/search")
-def search(q: Annotated[str, Query(min_length=2, max_length=300)]) -> SearchResults:
+def search(q: Annotated[SearchSentence, Query()]) -> SearchResults:
     try:
         results, _ = search_library(app.state.client, app.state.database, q)
-    except (ClaudeUnavailable, ClaudeAnswerError) as error:
+    except (ClaudeUnavailableError, ClaudeAnswerError) as error:
         logger.error("Search failed: %s", error)
         raise HTTPException(503, "Search is not available now. Try again soon.") from error
     return results

@@ -10,8 +10,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-import anthropic
-
+from app.claude import create_client
 from app.config import DATABASE_PATH, load_settings
 from app.database import Database
 from app.search import search_library
@@ -31,7 +30,7 @@ def is_pass(rule: str, expected: list[str], found: list[str]) -> bool:
 
 def main() -> None:
     settings = load_settings()
-    client = anthropic.Anthropic(api_key=settings.anthropic_api_key.get_secret_value())
+    client = create_client(settings.anthropic_api_key.get_secret_value())
     database = Database(DATABASE_PATH)
     file_name = sys.argv[1] if len(sys.argv) > 1 else "searches.json"
     searches = json.loads(Path(__file__).with_name(file_name).read_text(encoding="utf-8"))

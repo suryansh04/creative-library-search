@@ -7,7 +7,7 @@ import anthropic
 import httpx2
 import pytest
 
-from app.claude import ClaudeAnswerError, ClaudeUnavailable
+from app.claude import ClaudeAnswerError, ClaudeUnavailableError, create_client
 from app.query_reader import read_query
 from app.tagger import tag_image
 from tests.conftest import make_query, make_tags
@@ -67,8 +67,25 @@ def test_read_query_sends_saved_names_and_today():
 
 @pytest.mark.parametrize("status", [401, 402, 429, 500, 529])
 def test_service_problem(status):
-    with pytest.raises(ClaudeUnavailable):
+    with pytest.raises(ClaudeUnavailableError):
         tag_image(make_client(status, {"type": "error", "error": {"message": "no"}}), b"jpeg")
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "Your credit balance is too low to access the Anthropic API.",
+        "You have reached your specified API usage limits.",
+    ],
+)
+def test_account_problem_is_a_service_problem(message):
+    body = {"type": "error", "error": {"type": "invalid_request_error", "message": message}}
+    with pytest.raises(ClaudeUnavailableError):
+        tag_image(make_client(400, body), b"jpeg")
+
+
+def test_claude_client_does_not_wait_for_minutes():
+    assert create_client("key").timeout == 60
 
 
 @pytest.mark.parametrize(

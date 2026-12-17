@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from app.claude import ClaudeAnswer, ClaudeAnswerError, ClaudeUnavailable
+from app.claude import ClaudeAnswer, ClaudeAnswerError, ClaudeUnavailableError
 from app.database import Database
 from app.drive import DriveFile
 from app.sync import LibrarySync
@@ -131,9 +131,9 @@ def test_one_bad_image_does_not_block_the_next(sync, folder, monkeypatch):
 
 def test_service_failure_does_not_count_as_a_try(sync, folder, tagger):
     folder.add("image.png")
-    tagger.error = ClaudeUnavailable("no credit")
+    tagger.error = ClaudeUnavailableError("no credit")
     for _ in range(5):
-        with pytest.raises(ClaudeUnavailable):
+        with pytest.raises(ClaudeUnavailableError):
             sync.run()
     tagger.error = None
     sync.run()

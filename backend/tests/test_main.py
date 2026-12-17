@@ -5,7 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import config, main
-from app.claude import ClaudeAnswer, ClaudeUnavailable
+from app.claude import ClaudeAnswer, ClaudeUnavailableError
 from app.database import Database
 from tests.conftest import make_query
 
@@ -45,7 +45,7 @@ def test_search_gives_saved_names_to_claude(web, monkeypatch):
 
 def test_search_says_when_claude_is_down(web, monkeypatch):
     def fail(*args, **kwargs):
-        raise ClaudeUnavailable("secret detail")
+        raise ClaudeUnavailableError("secret detail")
 
     monkeypatch.setattr("app.search.read_query", fail)
     response = web.get("/api/search", params={"q": "dsa"})
@@ -53,7 +53,7 @@ def test_search_says_when_claude_is_down(web, monkeypatch):
     assert "secret detail" not in response.text
 
 
-@pytest.mark.parametrize("sentence", ["", "a", "a" * 301])
+@pytest.mark.parametrize("sentence", ["", "a", "a" * 301, "     ", " a "])
 def test_search_refuses_bad_input(web, sentence):
     assert web.get("/api/search", params={"q": sentence}).status_code == 422
 
