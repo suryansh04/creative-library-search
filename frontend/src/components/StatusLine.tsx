@@ -19,7 +19,7 @@ export function StatusLine({ status, isOffline }: Props) {
       )}
       {status.last_error ? (
         <span className="text-primary" title={status.last_error}>
-          The last Drive check failed. Trying again.
+          The last check failed. Trying again.
         </span>
       ) : (
         <span>{describeCheck(status)}</span>
