@@ -88,6 +88,9 @@ export function App() {
     }
     if (!creatives) return isOffline ? null : <LoadingGrid />
     if (creatives.length === 0) {
+      if (!status?.last_check) {
+        return <Message title="Reading the Drive folder." detail="Each image appears when its tags are ready." />
+      }
       return <Message title="The library is empty." detail="Add an image to the Drive folder." />
     }
     return showCards(creatives.map(withNoMismatch))
