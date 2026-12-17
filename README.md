@@ -1,51 +1,115 @@
-# Creative Library Search
+<div align="center">
 
-Put a creative in a Google Drive folder, and it gets tags automatically. Then find it with a simple sentence, such as "9:16 Data Science creative with instructor photo".
+<img alt="Creative Library Search: find any ad creative with a simple sentence" src=".github/assets/banner.webp" width="100%">
+
+<br>
+
+![React 19](https://img.shields.io/badge/React-19-20232a?style=flat-square&logo=react&logoColor=61dafb)
+![Vite](https://img.shields.io/badge/Vite-646cff?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-0b1120?style=flat-square&logo=tailwindcss&logoColor=38bdf8)
+![FastAPI](https://img.shields.io/badge/FastAPI-009485?style=flat-square&logo=fastapi&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003b57?style=flat-square&logo=sqlite&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude-Haiku_5.5-d97757?style=flat-square)
+
+**[Results](#results)** · **[How it works](#how-it-works)** · **[Run locally](#run-locally)** · **[Limits](#limits)**
+
+</div>
+
+<br>
+
+Put a creative in a Google Drive folder. AI tags it automatically. Then type a simple sentence, such as *"dark creative without free guidance"*, and get the matching images with their Drive links.
+
+<p align="center">
+  <img src=".github/assets/hero.webp" alt="A search: the images circle, and then the three matches grow into place" width="100%">
+</p>
+
+## Features
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src=".github/assets/search.webp" alt="A search with one exact match">
+      <h3>Simple sentences</h3>
+      Type what you need. The page shows what the app understood.
+    </td>
+    <td width="50%" valign="top">
+      <img src=".github/assets/tags.webp" alt="The tags of one image">
+      <h3>Automatic tags</h3>
+      Each new image gets its topic, theme, date, instructor and more.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src=".github/assets/spelling.webp" alt="A search with a spelling error">
+      <h3>Spelling errors are OK</h3>
+      "saurab kango" finds Saurabh Kango.
+    </td>
+    <td width="50%" valign="top">
+      <img src=".github/assets/close-results.webp" alt="Close results with no exact match">
+      <h3>Close results</h3>
+      If nothing matches, the app says so. It shows close images and what is different.
+    </td>
+  </tr>
+</table>
 
 ## Results
 
-I tested with 11 images: 8 Scaler samples and 3 images that I made with ChatGPT.
+Tested with 11 images: 8 Scaler samples and 3 images that I made with ChatGPT.
 
 | Check | Result |
 | --- | --- |
-| 10 real searches | 10 of 10 worked, in the first run and in all 4 runs of the last version |
-| 3 harder searches, such as "For people who are scared of coding" | 1 of 3 in the first run. 2, 1, 2 and 1 of 3 in 4 runs of the last version |
+| 10 real searches | **10 of 10** worked, in the first run and in 4 runs of the last version |
+| 3 harder searches, such as "For people who are scared of coding" | **1 of 3** in the first run. 2, 1, 2 and 1 of 3 in the last version |
 | Tags | 99 of 99 checked tags were correct |
-| Time from "added to Drive" to "ready to search" | 14 and 36 seconds in two uploads |
-| Cost to tag 1,000 creatives | About $0.56, from measured token use |
+| Time from upload to "ready to search" | 14 and 36 seconds in two uploads |
+| Cost to tag 1,000 creatives | **About $0.56** |
 | Cost of 1,000 searches | About $0.32 |
 
-For searches 1 to 10, a pass means that the app showed all the correct images and no others. For the harder searches, a pass means that a correct image was first. The searches, the correct answers and the outputs are in [backend/evaluation](backend/evaluation). The fourth run was a check of a fresh copy, so its output is not saved there.
+The searches, the correct answers and the saved outputs are in [`backend/evaluation`](backend/evaluation).
 
 ## How it works
 
-1. The app checks the Drive folder every 30 seconds.
-2. Claude Haiku 5.5 reads each new image one time and writes its tags: topic, theme, class date, instructor, company, text and more. Code measures the shape.
-3. The tags go into a SQLite file.
-4. When you search, Claude changes your sentence into filters. It does not see the images again.
-5. Code matches the filters with the tags. The page shows what the app understood, the matching images and their Drive links.
-
-If nothing matches, the app says so. It then shows close images and what is different about each one.
-
-## How to run it
-
-You need Python 3.12, Node.js 22.12 or newer, a Claude API key and a Google account.
-
-### 1. Get access to the Drive folder
-
-1. Make a project in [Google Cloud](https://console.cloud.google.com) and turn on the Google Drive API.
-2. Make a service account in that project and download its JSON key. Keep the key outside this folder.
-3. Share your Drive folder with the email of the service account, as Viewer.
-
-### 2. Add your settings
-
-Copy `.env.example` to `.env` and fill in the three values.
-
-### 3. Install
-
-Windows:
-
+```mermaid
+flowchart LR
+  Drive[Google Drive folder] -->|check every 30 s| Tag[Claude reads<br>each new image]
+  Tag --> DB[(SQLite tags)]
+  You[Your sentence] --> Read[Claude makes<br>filters]
+  Read --> Match[Code finds<br>the matches]
+  DB --> Match
+  Match --> Page[Images and<br>Drive links]
 ```
+
+1. **Find.** The app checks the Drive folder every 30 seconds.
+2. **Tag.** Claude reads each new image one time. Code measures the shape.
+3. **Understand.** Claude changes your sentence into filters. It does not read the images again.
+4. **Match.** Code compares the filters with the tags. So dates, names and "without" stay exact.
+
+## Tech stack
+
+| Layer | Tools |
+| --- | --- |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS 4, Watermelon UI |
+| Backend | Python 3.12, FastAPI, Pillow |
+| AI | Claude Haiku 5.5 |
+| Data | Google Drive API (view only), SQLite |
+
+## Run locally
+
+**You need:** Python 3.12, Node.js 20.19+ or 22.12+, a [Claude API key](https://platform.claude.com) and a Google account.
+
+**1. Drive access.** In [Google Cloud](https://console.cloud.google.com), turn on the Google Drive API. Make a service account and download its JSON key. Share your Drive folder with the service account email, as Viewer.
+
+**2. Settings.** Copy `.env.example` to `.env` and fill in the values.
+
+| Variable | What it is |
+| --- | --- |
+| `ANTHROPIC_API_KEY` | Your Claude API key |
+| `GOOGLE_KEY_FILE` | The full path of the JSON key. Keep the file outside this project. |
+| `DRIVE_FOLDER_ID` | The last part of the Drive folder link |
+
+**3. Install.** These commands are for Windows. On Mac or Linux, use `.venv/bin/python`.
+
+```bash
 python -m venv .venv
 .venv\Scripts\python -m pip install -r backend\requirements.txt
 cd frontend
@@ -53,46 +117,43 @@ npm ci
 npm run build
 ```
 
-Mac or Linux: use `.venv/bin/python` in place of `.venv\Scripts\python`, and `/` in paths.
+**4. Start.**
 
-### 4. Start
-
-From the main folder:
-
-```
-cd backend
-..\.venv\Scripts\python -m uvicorn app.main:app
+```bash
+cd ..\backend
+..\.venv\Scripts\python -m uvicorn app.main:app   # http://127.0.0.1:8000
 ```
 
-Open http://127.0.0.1:8000. The first check tags all JPG, PNG and WebP images in the folder.
+**5. Check.** Run these in `backend`, after the images have tags. The last two need my 11 test images.
 
-## How to check it
-
-In the `backend` folder, after the images have tags:
-
-```
+```bash
 ..\.venv\Scripts\python -m pytest
 ..\.venv\Scripts\python -m evaluation.check_tags
 ..\.venv\Scripts\python -m evaluation.check_searches
 ```
 
-The code tests need no keys. The search check uses Claude and costs less than one cent. The tag and search checks compare with my 11 test images, so they need the same images in your folder.
-
 ## Limits
 
-- **Harder searches are not reliable.** Claude adds related words to a loose sentence, and these words change from run to run. The correct image is usually in the results, but it is not always first.
-- **11 images is a small test.** It shows that the method works. It does not show how it works with hundreds.
-- **Dates can be wrong.** Most creatives show a class day but no year, so the app estimates the year and says so. A Drive date is not always the day someone made the image.
-- **Only images directly in the folder.** No videos and no subfolders.
-- **It runs on one laptop.** It has no sign-in, so do not put it on the internet as it is.
-- You cannot search for clothes, objects or design style, because the app does not save tags for them.
+- **Harder searches are not reliable.** Claude gives different related words each time, so the results change.
+- **11 images is a small test.** I did not test with hundreds.
+- **Some years are estimates.** Most creatives show no year. The app tells you when it estimates.
+- **Still images only,** directly in the folder. No videos and no subfolders.
+- **One laptop.** There is no sign-in, so do not put it on the internet.
 
-## More
+## Project structure
 
-- [Research note](docs/research-note.md)
-- [Submission note](docs/submission-note.md): AI tools, cost, what I did not build and what is next
-- [Design](docs/design.md)
+```
+backend/
+  app/            Drive, tags, search and the web server
+  evaluation/     test searches, correct answers and results
+  tests/          code tests
+frontend/
+  src/            search page and animation
+docs/             research note, submission note, design
+```
+
+Read more: [research note](docs/research-note.md) · [submission note](docs/submission-note.md) · [design](docs/design.md)
 
 ## Credits
 
-Page parts: [Watermelon UI](https://ui.watermelon.sh) (MIT). Fonts: Nunito and Linden Hill (SIL Open Font License). The look of the page follows [mymind](https://mymind.com), and the search animation follows [Cosmos](https://www.cosmos.so).
+[Watermelon UI](https://ui.watermelon.sh) (MIT). Nunito and Linden Hill fonts (SIL Open Font License). The design follows [mymind](https://mymind.com) and [Cosmos](https://www.cosmos.so). The creatives in the pictures are Scaler samples and my test images.
