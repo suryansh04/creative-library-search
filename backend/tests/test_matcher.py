@@ -1,3 +1,5 @@
+from datetime import date
+
 import pytest
 
 from app.matcher import find_matches
@@ -68,6 +70,12 @@ def test_image_with_more_matching_words_comes_first(library):
         ("Land jobs faster", "job", True),
         ("Business class", "busines", False),
         ("Learn C++ today", "C++", True),
+        ("Learn C today", "C++", False),
+        ("C# for games", "C#", True),
+        ("AI+ML bootcamp", "AI", True),
+        ("HTML+CSS", "css", True),
+        ("#AI jobs", "AI", True),
+        ("10+ projects", "10 projects", True),
         ("anything", "!!", False),
     ],
 )
@@ -90,6 +98,17 @@ def test_date_with_no_year_matches_any_year(library, start, end, label, expected
     results = find_matches(make_query(date_filter=date_filter), library)
     assert results.understood_as == [f"Class date: {label}"]
     assert {creative.name for creative in results.exact} == expected
+
+
+@pytest.mark.parametrize(
+    ("start", "end", "is_match"),
+    [("2027-02-01", "2027-02-28", True), ("2027-02-28", "2027-02-28", False)],
+)
+def test_february_in_any_year_includes_day_29(start, end, is_match):
+    leap_day = make_creative("x.png", "1:1", date(2028, 2, 29))
+    date_filter = {"kind": "class", "start": start, "end": end, "any_year": True}
+    results = find_matches(make_query(date_filter=date_filter), [leap_day])
+    assert bool(results.exact) == is_match
 
 
 def test_image_with_no_class_date_uses_its_file_date(library):

@@ -153,6 +153,8 @@ def _matches_date(date_filter: DateFilter, creative: Creative) -> bool:
         return start <= day <= end
 
     day_in_year, first, last = ((d.month, d.day) for d in (day, start, end))
+    if first != last and last == (2, 28):
+        last = (2, 29)  # "February" also includes the leap day.
     if first <= last:
         return first <= day_in_year <= last
     # The range goes over the new year, such as 20 December to 10 January.
@@ -189,5 +191,5 @@ def _contains_phrase(text: str, phrase: str) -> bool:
 
 def _simplify(text: str) -> str:
     """Make "Non-Tech" and "non tech" the same, and also "jobs" and "job". Keep C++ and C#."""
-    words = re.findall(r"[\w+#]+", text.lower())
+    words = re.findall(r"\b[cf]#|\b\w\+\+|\w+", text.lower())
     return " ".join(re.sub(r"(?<=\w\w[^s])s$", "", word) for word in words)
