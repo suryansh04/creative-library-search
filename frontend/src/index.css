@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Linden Hill";
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/linden-hill.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Linden Hill";
+  font-style: italic;
+  font-display: swap;
+  src: url("/fonts/linden-hill-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/nunito.woff2") format("woff2");
+}
+
+/* The Watermelon parts use these colour names. */
+@theme {
+  --font-sans: "Nunito", sans-serif;
+  --font-serif: "Linden Hill", serif;
+
+  --color-background: #f0f2f7;
+  --color-foreground: #23272f;
+  --color-card: #ffffff;
+  --color-card-foreground: #23272f;
+  --color-primary: #ff5924;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #ffffff;
+  --color-secondary-foreground: #5b667c;
+  --color-muted-foreground: #667085;
+  --color-placeholder: #b9c1cf;
+  --color-accent: #e1e5ed;
+  --color-accent-foreground: #23272f;
+  --color-border: #d5dae4;
+  --color-ring: #ff5924;
+
+  --animate-appear: appear 0.5s ease-out both;
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}
+
+@layer base {
+  :root {
+    /* The circle uses the part of the window below the search box. */
+    --orbit-height: max(24rem, calc(100dvh - 14rem));
+  }
+  html {
+    /* Keeps the page still when the scroll bar appears. */
+    scrollbar-gutter: stable;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
