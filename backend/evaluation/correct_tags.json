@@ -1,0 +1,217 @@
+[
+  {
+    "file": "tableu.jpg",
+    "shape": "1:1",
+    "topics": [
+      "Data Analytics"
+    ],
+    "has_person_photo": true,
+    "is_testimonial": false,
+    "has_free_guidance": true,
+    "theme": "light",
+    "class_date": "2026-03-05",
+    "instructor_names": [
+      "Saurabh Kango"
+    ],
+    "instructor_companies": [
+      "LinkedIn"
+    ],
+    "tools": [
+      "Tableau"
+    ],
+    "visible_text": "FREE GUIDANCE Make data-driven dashboards with ease using Tableau SCALER MASTERCLASS By Saurabh Kango, Ex-Insights Manager, LinkedIn THURSDAY 5th MAR 7:30 - 10:00 PM"
+  },
+  {
+    "file": "react.jpg",
+    "shape": "1:1",
+    "topics": [
+      "Web Development"
+    ],
+    "has_person_photo": false,
+    "is_testimonial": false,
+    "has_free_guidance": true,
+    "theme": "dark",
+    "class_date": "2026-03-07",
+    "instructor_names": [
+      "Shashwat Bagaria"
+    ],
+    "instructor_companies": [
+      "JioHotstar"
+    ],
+    "tools": [
+      "React"
+    ],
+    "visible_text": "SCALER MASTERCLASS React for E-Commerce Platforms Learn how to fetch info efficiently & more Free Guidance By Shashwat Bagaria, Ex-Senior SDE-I, JioHotstar 7th March, Sat 5:00 - 7:30PM ADD TO CART"
+  },
+  {
+    "file": "magnific_in-img2-make-his-look-at-_2954967462.png",
+    "shape": "1:1",
+    "topics": [
+      "Data Science"
+    ],
+    "has_person_photo": true,
+    "is_testimonial": true,
+    "has_free_guidance": false,
+    "theme": "dark",
+    "class_date": "2026-05-20",
+    "instructor_names": [
+      "Pulkit Aneja"
+    ],
+    "instructor_companies": [
+      "Amazon"
+    ],
+    "tools": [],
+    "visible_text": "SCALER MASTERCLASS Abhishek Agarwal from a Marketer to a Data Scientist Switch to Data Science With No Coding Knowledge Pulkit Aneja, Ex-Data Scientist - II, Amazon 20th May, Wed 7:00 - 9:00PM"
+  },
+  {
+    "file": "9master.png",
+    "shape": "1:1",
+    "topics": [
+      "Data Science"
+    ],
+    "has_person_photo": true,
+    "is_testimonial": false,
+    "has_free_guidance": false,
+    "theme": "dark",
+    "class_date": "2026-05-20",
+    "instructor_names": [
+      "Pulkit Aneja"
+    ],
+    "instructor_companies": [
+      "Amazon"
+    ],
+    "tools": [],
+    "visible_text": "SCALER MASTERCLASS 120 Minutes. One Playbook. Zero Coding. Designed for an AI-First Career A transition guide for non-tech to Data Science role By Pulkit Aneja, Ex-Data Scientist - II, Amazon 20th May, Wed 7:00 - 9:00PM"
+  },
+  {
+    "file": "image (91).png",
+    "shape": "1:1",
+    "topics": [
+      "Python"
+    ],
+    "has_person_photo": false,
+    "is_testimonial": false,
+    "has_free_guidance": true,
+    "theme": "light",
+    "class_date": "2026-12-01",
+    "instructor_names": [
+      "Saurabh Kango"
+    ],
+    "instructor_companies": [
+      "LinkedIn"
+    ],
+    "tools": [
+      "Python"
+    ],
+    "visible_text": "SCALER MASTERCLASS Designed for an AI-First Career Master Python The Foundation of Every AI & ML System FREE GUIDANCE by Saurabh Kango, Ex-Insights Manager, LinkedIn 1st Dec, Tuesday 7:00 - 9:30 PM"
+  },
+  {
+    "file": "image (31).png",
+    "shape": "1:1",
+    "topics": [
+      "Data Science"
+    ],
+    "has_person_photo": false,
+    "is_testimonial": false,
+    "has_free_guidance": true,
+    "theme": "light",
+    "class_date": null,
+    "instructor_names": [],
+    "instructor_companies": [],
+    "tools": [],
+    "visible_text": "SCALER MASTERCLASS Designed for an AI-First Career FREE GUIDANCE Your roadmap to unlocking a Data Science Role at Microsoft"
+  },
+  {
+    "file": "image (26).png",
+    "shape": "1:1",
+    "topics": [
+      "Generative AI"
+    ],
+    "has_person_photo": true,
+    "is_testimonial": false,
+    "has_free_guidance": false,
+    "theme": "dark",
+    "class_date": "2026-04-02",
+    "instructor_names": [
+      "Rohit Jindal"
+    ],
+    "instructor_companies": [
+      "Target"
+    ],
+    "tools": [],
+    "visible_text": "SCALER MASTERCLASS Designed for an AI-First Career Design Scalable RAG Pipelines Taught by Rohit Jindal, Sr. AI Scientist at Target THURSDAY 2nd APR 7:30 - 10:00 PM"
+  },
+  {
+    "file": "genai.jpg",
+    "shape": "1:1",
+    "topics": [
+      "Data Science",
+      "Generative AI"
+    ],
+    "has_person_photo": true,
+    "is_testimonial": false,
+    "has_free_guidance": true,
+    "theme": "dark",
+    "class_date": "2026-03-10",
+    "instructor_names": [
+      "Shivank Agrawal"
+    ],
+    "instructor_companies": [
+      "Scaler"
+    ],
+    "tools": [],
+    "visible_text": "SCALER MASTERCLASS FREE GUIDANCE Data Science in the GenAI Era Understand how GenAI is reshaping modern data roles By Shivank Agrawal, Senior VP, Data Science at Scaler TUESDAY 10th MAR 7:30 - 10:00 PM"
+  },
+  {
+    "file": "image (101).png",
+    "shape": "9:16",
+    "topics": [
+      "Data Science"
+    ],
+    "has_person_photo": true,
+    "is_testimonial": false,
+    "has_free_guidance": false,
+    "theme": "light",
+    "class_date": "2026-06-15",
+    "instructor_names": [
+      "Priya Mehta"
+    ],
+    "instructor_companies": [],
+    "tools": [],
+    "visible_text": "Start Your Career in Data Science Priya Mehta, Data Scientist Mon, 15 June | 7:00 PM"
+  },
+  {
+    "file": "image (102).png",
+    "shape": "9:16",
+    "topics": [
+      "Data Science"
+    ],
+    "has_person_photo": false,
+    "is_testimonial": false,
+    "has_free_guidance": false,
+    "theme": "light",
+    "class_date": "2026-06-15",
+    "instructor_names": [],
+    "instructor_companies": [],
+    "tools": [],
+    "visible_text": "Learn Data Science from Zero Mon, 15 June | 7:00 PM"
+  },
+  {
+    "file": "image (103).png",
+    "shape": "1:1",
+    "topics": [
+      "DSA"
+    ],
+    "has_person_photo": true,
+    "is_testimonial": false,
+    "has_free_guidance": false,
+    "theme": "light",
+    "class_date": "2026-06-15",
+    "instructor_names": [
+      "Suryansh Singh"
+    ],
+    "instructor_companies": [],
+    "tools": [],
+    "visible_text": "Master DSA for Coding Interviews Suryansh Singh, Software Engineer Mon, 15 June | 7:00 PM"
+  }
+]

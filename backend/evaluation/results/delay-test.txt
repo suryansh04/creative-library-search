@@ -1,0 +1,8 @@
+Delay test, 17 December 2026. Time from "added to Drive" to "ready to search". Target: 60 seconds or less.
+
+Upload 1: PASS, 14 seconds (added 14:04:49 UTC, tagged 14:05:03 UTC)
+Upload 2: PASS, 36 seconds (added 14:05:32 UTC, tagged 14:06:08 UTC)
+
+Both uploads were the same image.
+Renamed file: the app showed the new name and did not tag the image again.
+Deleted files: the app removed both copies from the list and the search.

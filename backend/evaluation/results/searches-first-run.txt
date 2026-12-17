@@ -1,0 +1,45 @@
+PASS  1. 9:16 Data Science creative with instructor photo
+      Understood as: Shape: 9:16; Topic: Data Science; Person's photo: yes
+      Found: image (101).png
+PASS  2. saurab kango
+      Understood as: Instructor: Saurabh Kango
+      Found: image (91).png, tableu.jpg
+PASS  3. DS creative with a face
+      Understood as: Topic: Data Science; Person's photo: yes
+      Found: magnific_in-img2-make-his-look-at-_2954967462.png, 9master.png, genai.jpg, image (101).png
+PASS  4. pulkit testimonial
+      Understood as: Testimonial: yes; Instructor: Pulkit Aneja
+      Found: magnific_in-img2-make-his-look-at-_2954967462.png
+PASS  5. amazon instructor
+      Understood as: Instructor's company: Amazon
+      Found: magnific_in-img2-make-his-look-at-_2954967462.png, 9master.png
+PASS  6. classes between 1 March and 30 April 2026
+      Understood as: Class date: 1 March 2026 to 30 April 2026
+      Found: image (26).png, tableu.jpg, react.jpg, genai.jpg
+PASS  7. light image with a photo
+      Understood as: Person's photo: yes; Theme: light
+      Found: tableu.jpg, image (103).png, image (101).png
+PASS  8. dark creative without free guidance
+      Understood as: Free guidance: no; Theme: dark
+      Found: image (26).png, magnific_in-img2-make-his-look-at-_2954967462.png, 9master.png
+PASS  9. DSA course by Suryansh from 2026
+      Understood as: Topic: DSA; Class date: 1 January 2026 to 31 December 2026; Instructor: Suryansh Singh
+      Found: image (103).png
+PASS  10. devops masterclass
+      Understood as: Topic: DevOps and Cloud
+      Found: nothing
+FAIL  11. For people who are scared of coding
+      Understood as: Any of these words: beginner, no experience, non-coders, first coding class, easy start, new to programming, absolute beginner, confidence
+      Found: nothing
+      Expected: magnific_in-img2-make-his-look-at-_2954967462.png, 9master.png
+FAIL  12. How to get a job at a big tech company
+      Understood as: Any of these words: FAANG, big tech, tech interview, interview prep, placement, job ready, hiring, land a job, placement assistance, offer letter
+      Found: nothing
+      Expected: image (31).png, image (103).png
+PASS  13. How to build a chatbot that answers from company documents
+      Understood as: Any of these words: RAG, retrieval augmented generation, chatbot, LLM, document Q&A, vector database, LangChain, embeddings
+      Found: image (26).png
+
+Searches 1 to 10: 10 of 10 passed (8 needed)
+Searches 11 to 13: 1 of 3 passed (2 needed)
+Average cost of one search: $0.000334

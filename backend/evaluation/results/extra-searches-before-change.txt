@@ -1,0 +1,43 @@
+PASS  1. vertical creatives without a person
+      Understood as: Shape: 9:16; Person's photo: no
+      Found: image (102).png
+PASS  2. free guidance creatives with no photo of a person
+      Understood as: Person's photo: no; Free guidance: yes
+      Found: image (91).png, image (31).png, react.jpg
+FAIL  3. class on 2 april
+      Understood as: Class date: 2 April 2027 to 2 April 2027
+      Found: nothing
+      Expected: image (26).png
+PASS  4. linkedin instructor on a light background
+      Understood as: Theme: light; Instructor's company: LinkedIn
+      Found: image (91).png, tableu.jpg
+PASS  5. images that show no class date
+      Understood as: Class date shown: no
+      Found: image (31).png
+PASS  6. cyber security course for hackers
+      Understood as: Any of these words: cyber security, ethical hacking, penetration testing, network security, hacking, infosec, security analyst, hackers
+      Found: nothing
+FAIL  7. something for a marketer who wants a new career
+      Understood as: Any of these words: marketers, digital marketing, marketing professionals, career switch, career change, upskilling, non-technical, beginners, marketing to tech
+      Found: nothing
+      Expected: magnific_in-img2-make-his-look-at-_2954967462.png, 9master.png
+PASS  8. get ready for technical interviews
+      Understood as: Any of these words: coding interview, technical interview, interview prep, mock interview, interview questions, crack interview, hiring process, placement
+      Found: image (103).png
+PASS  9. make charts and reports for business
+      Understood as: Any of these words: data visualization, dashboards, Excel reporting, Power BI, business reports, business intelligence, KPI tracking, analytics for business
+      Found: tableu.jpg
+PASS  10. build an online shop website
+      Understood as: Topic: Web Development; Any of these words: e-commerce, online store, online shop, shopping cart, payment, checkout, build a website, online selling
+      Found: react.jpg
+FAIL  11. which programming language should I learn first
+      Understood as: Any of these words: beginner programming, first coding language, Python for beginners, coding basics, start coding, new to programming, learn to code
+      Found: nothing
+      Expected: image (91).png
+PASS  12. how AI is changing data jobs
+      Understood as: Any of these words: data professionals, data analyst jobs, future of data, AI in data, data job market, data roles, upskill for data, data job skills
+      Found: genai.jpg
+
+Exact searches (only the correct images): 5 of 6 passed
+Loose searches (a correct image is first): 4 of 6 passed
+Average cost of one search: $0.000370

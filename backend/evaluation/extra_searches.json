@@ -1,0 +1,100 @@
+[
+  {
+    "number": 1,
+    "sentence": "vertical creatives without a person",
+    "rule": "exact",
+    "expected": [
+      "image (102).png"
+    ]
+  },
+  {
+    "number": 2,
+    "sentence": "free guidance creatives with no photo of a person",
+    "rule": "exact",
+    "expected": [
+      "react.jpg",
+      "image (91).png",
+      "image (31).png"
+    ]
+  },
+  {
+    "number": 3,
+    "sentence": "class on 2 april",
+    "rule": "exact",
+    "expected": [
+      "image (26).png"
+    ]
+  },
+  {
+    "number": 4,
+    "sentence": "linkedin instructor on a light background",
+    "rule": "exact",
+    "expected": [
+      "tableu.jpg",
+      "image (91).png"
+    ]
+  },
+  {
+    "number": 5,
+    "sentence": "images that show no class date",
+    "rule": "exact",
+    "expected": [
+      "image (31).png"
+    ]
+  },
+  {
+    "number": 6,
+    "sentence": "cyber security course for hackers",
+    "rule": "exact",
+    "expected": []
+  },
+  {
+    "number": 7,
+    "sentence": "something for a marketer who wants a new career",
+    "rule": "first",
+    "expected": [
+      "magnific_in-img2-make-his-look-at-_2954967462.png",
+      "9master.png"
+    ]
+  },
+  {
+    "number": 8,
+    "sentence": "get ready for technical interviews",
+    "rule": "first",
+    "expected": [
+      "image (103).png"
+    ]
+  },
+  {
+    "number": 9,
+    "sentence": "make charts and reports for business",
+    "rule": "first",
+    "expected": [
+      "tableu.jpg"
+    ]
+  },
+  {
+    "number": 10,
+    "sentence": "build an online shop website",
+    "rule": "first",
+    "expected": [
+      "react.jpg"
+    ]
+  },
+  {
+    "number": 11,
+    "sentence": "which programming language should I learn first",
+    "rule": "first",
+    "expected": [
+      "image (91).png"
+    ]
+  },
+  {
+    "number": 12,
+    "sentence": "how AI is changing data jobs",
+    "rule": "first",
+    "expected": [
+      "genai.jpg"
+    ]
+  }
+]

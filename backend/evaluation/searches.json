@@ -1,0 +1,118 @@
+[
+  {
+    "number": 1,
+    "sentence": "9:16 Data Science creative with instructor photo",
+    "rule": "exact",
+    "expected": [
+      "image (101).png"
+    ]
+  },
+  {
+    "number": 2,
+    "sentence": "saurab kango",
+    "rule": "exact",
+    "expected": [
+      "tableu.jpg",
+      "image (91).png"
+    ]
+  },
+  {
+    "number": 3,
+    "sentence": "DS creative with a face",
+    "rule": "exact",
+    "expected": [
+      "magnific_in-img2-make-his-look-at-_2954967462.png",
+      "9master.png",
+      "genai.jpg",
+      "image (101).png"
+    ]
+  },
+  {
+    "number": 4,
+    "sentence": "pulkit testimonial",
+    "rule": "exact",
+    "expected": [
+      "magnific_in-img2-make-his-look-at-_2954967462.png"
+    ]
+  },
+  {
+    "number": 5,
+    "sentence": "amazon instructor",
+    "rule": "exact",
+    "expected": [
+      "magnific_in-img2-make-his-look-at-_2954967462.png",
+      "9master.png"
+    ]
+  },
+  {
+    "number": 6,
+    "sentence": "classes between 1 March and 30 April 2026",
+    "rule": "exact",
+    "expected": [
+      "tableu.jpg",
+      "react.jpg",
+      "genai.jpg",
+      "image (26).png"
+    ]
+  },
+  {
+    "number": 7,
+    "sentence": "light image with a photo",
+    "rule": "exact",
+    "expected": [
+      "tableu.jpg",
+      "image (101).png",
+      "image (103).png"
+    ]
+  },
+  {
+    "number": 8,
+    "sentence": "dark creative without free guidance",
+    "rule": "exact",
+    "expected": [
+      "magnific_in-img2-make-his-look-at-_2954967462.png",
+      "9master.png",
+      "image (26).png"
+    ]
+  },
+  {
+    "number": 9,
+    "sentence": "DSA course by Suryansh from 2026",
+    "rule": "exact",
+    "expected": [
+      "image (103).png"
+    ]
+  },
+  {
+    "number": 10,
+    "sentence": "devops masterclass",
+    "rule": "exact",
+    "expected": []
+  },
+  {
+    "number": 11,
+    "sentence": "For people who are scared of coding",
+    "rule": "first",
+    "expected": [
+      "magnific_in-img2-make-his-look-at-_2954967462.png",
+      "9master.png"
+    ]
+  },
+  {
+    "number": 12,
+    "sentence": "How to get a job at a big tech company",
+    "rule": "first",
+    "expected": [
+      "image (31).png",
+      "image (103).png"
+    ]
+  },
+  {
+    "number": 13,
+    "sentence": "How to build a chatbot that answers from company documents",
+    "rule": "first",
+    "expected": [
+      "image (26).png"
+    ]
+  }
+]

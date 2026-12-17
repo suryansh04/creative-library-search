@@ -1,0 +1,41 @@
+PASS  1. vertical creatives without a person
+      Understood as: Shape: 9:16; Person's photo: no
+      Found: image (102).png
+PASS  2. free guidance creatives with no photo of a person
+      Understood as: Person's photo: no; Free guidance: yes
+      Found: image (91).png, image (31).png, react.jpg
+PASS  3. class on 2 april
+      Understood as: Class date: 2 April, any year
+      Found: image (26).png
+PASS  4. linkedin instructor on a light background
+      Understood as: Theme: light; Instructor's company: LinkedIn
+      Found: image (91).png, tableu.jpg
+PASS  5. images that show no class date
+      Understood as: Class date shown: no
+      Found: image (31).png
+PASS  6. cyber security course for hackers
+      Understood as: Topic: Other; Any of these words: cyber security, ethical hacking, penetration testing, hackers, network security, bug bounty, infosec, hacker
+      Found: nothing
+PASS  7. something for a marketer who wants a new career
+      Understood as: Any of these words: marketers, marketing professionals, upskill, switch careers, digital marketing, career switch, growth, marketing analytics
+      Found: magnific_in-img2-make-his-look-at-_2954967462.png, 9master.png, image (91).png, image (31).png, react.jpg, image (101).png
+PASS  8. get ready for technical interviews
+      Understood as: Any of these words: technical interview, interview prep, coding interview, mock interview, interview questions, crack interview, job ready, hiring, interview preparation, placement, tech interview, problem solving
+      Found: image (103).png
+PASS  9. make charts and reports for business
+      Understood as: Topic: Data Analytics; Any of these words: dashboards, business reports, data visualization, Excel, Power BI, Tableau, business intelligence, KPI
+      Found: tableu.jpg
+PASS  10. build an online shop website
+      Understood as: Topic: Web Development
+      Found: react.jpg
+PASS  11. which programming language should I learn first
+      Understood as: Any of these words: beginners, coding for beginners, programming basics, first programming language, start coding, beginner coders, coding basics, programming fundamentals, new to coding, code from scratch
+      Found: image (91).png, magnific_in-img2-make-his-look-at-_2954967462.png, tableu.jpg, 9master.png, image (102).png, image (101).png
+FAIL  12. how AI is changing data jobs
+      Understood as: Any of these words: data jobs, data careers, future of data, automation, AI tools, data analyst, data scientist, job market, upskilling, future of work
+      Found: magnific_in-img2-make-his-look-at-_2954967462.png, 9master.png, image (101).png, image (31).png, genai.jpg, image (102).png
+      Expected: genai.jpg
+
+Exact searches (only the correct images): 6 of 6 passed
+Loose searches (a correct image is first): 5 of 6 passed
+Average cost of one search: $0.000333
