@@ -100,7 +100,9 @@ If the time is longer, we first find the slow part. Push alerts remove only the 
 Code finds the year of a class date in this order:
 1. The year on the image.
 2. The year in which the day and weekday match, nearest to the file date.
-3. The year of the file date.
+3. The year of the file date. For 29 February, the nearest year that has this day.
+
+The day is before the month, as in India: 05.03.26 is 5 March 2026.
 
 The page shows "estimated" for years from steps 2 and 3.
 
@@ -152,6 +154,8 @@ The style follows mymind: light grey page, large italic search text, images in c
 | --- | --- |
 | Drive does not answer | The page shows the error. The app tries again at the next check. |
 | Claude fails during tagging | The image gets another try, 3 in total. |
+| One file cannot be downloaded | Only this file gets another try, 3 in total. The other images continue. |
+| No credit, or Claude does not answer in 60 seconds | This does not count as a try. The next check tries again. |
 | Claude fails during a search | The page says that search is not available now. It does not show wrong results. |
 | A key is missing | The app does not start, and says which key is missing. |
 
