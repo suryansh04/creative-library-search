@@ -39,3 +39,9 @@ def test_claude_copy_is_a_smaller_jpeg():
 def test_broken_file_gives_a_clear_error():
     with pytest.raises(ImageError):
         open_image(b"not an image")
+
+
+def test_16_bit_grey_image_keeps_its_grey():
+    buffer = io.BytesIO()
+    Image.new("I;16", (10, 10), 90 * 256).save(buffer, "PNG")
+    assert open_image(buffer.getvalue()).getpixel((5, 5)) == (90, 90, 90)

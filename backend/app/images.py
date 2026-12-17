@@ -25,7 +25,11 @@ class ImageError(Exception):
 
 def open_image(content: bytes) -> Image.Image:
     try:
-        image = ImageOps.exif_transpose(Image.open(io.BytesIO(content))).convert("RGBA")
+        image = ImageOps.exif_transpose(Image.open(io.BytesIO(content)))
+        if image.mode.startswith("I;16"):
+            # A direct change from 16-bit grey makes almost all areas white.
+            image = image.convert("I").point(lambda level: level / 256).convert("L")
+        image = image.convert("RGBA")
     except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
         raise ImageError(f"Cannot read the image: {error}") from error
     # JPEG has no transparency. Without this, transparent areas become black.
