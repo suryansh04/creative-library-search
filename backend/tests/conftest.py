@@ -1,12 +1,11 @@
 import json
 from datetime import UTC, date, datetime
-from pathlib import Path
 
 import pytest
 
 from app.models import Creative, ImageTags, SearchQuery
+from evaluation.check_tags import CORRECT_TAGS_FILE
 
-CORRECT_TAGS_FILE = Path(__file__).parents[1] / "evaluation" / "correct_tags.json"
 DRIVE_TIME = datetime(2026, 12, 17, 9, 0, tzinfo=UTC)
 
 
