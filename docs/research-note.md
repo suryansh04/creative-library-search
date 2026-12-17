@@ -18,7 +18,7 @@ I looked at ready tools first, like Gemini in Drive and paid asset libraries. Bu
 
 - **Google Drive:** the creatives are already there, and standard API use is free. The app has view-only access.
 - **A check every 30 seconds:** this finds new files with no public address and no extra service.
-- **Claude Haiku 5.5:** it reads each image and writes the tags. It is cheap: $0.56 for 1,000 images, from measured token use.
+- **Claude Haiku 5.5:** it reads each image and writes the tags. It is cheap: about $0.60 for 1,000 images, from measured token use.
 - **SQLite:** it keeps the tags in one file, with no server.
 - **Search:** AI turns your sentence into filters, and code does the matching. So dates and names stay exact. For a search like "scared of coding", the AI adds words like "zero coding", and code looks for them in the tags and the image text.
 - **Typos:** the AI gets the saved names, so "saurab kango" finds Saurabh Kango.
