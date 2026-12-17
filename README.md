@@ -69,15 +69,11 @@ The searches, the correct answers and the saved outputs are in [`backend/evaluat
 
 ## How it works
 
-```mermaid
-flowchart LR
-  Drive[Google Drive folder] -->|check every 30 s| Tag[Claude reads<br>each new image]
-  Tag --> DB[(SQLite tags)]
-  You[Your sentence] --> Read[Claude makes<br>filters]
-  Read --> Match[Code finds<br>the matches]
-  DB --> Match
-  Match --> Page[Images and<br>Drive links]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/how-it-works-dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/how-it-works-light.webp">
+  <img alt="When you add an image, Claude reads it and the tags go into SQLite. When you search, Claude changes your sentence into filters, and code finds the matching images and their Drive links." src=".github/assets/how-it-works-light.webp" width="100%">
+</picture>
 
 1. **Find.** The app checks the Drive folder every 30 seconds.
 2. **Tag.** Claude reads each new image one time. Code measures the shape.
