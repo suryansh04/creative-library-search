@@ -1,10 +1,3 @@
-"""Runs test searches with the real Claude and the saved library.
-
-Run the app first, so that the images have tags. Then, in the backend folder:
-python -m evaluation.check_searches
-python -m evaluation.check_searches extra_searches.json
-"""
-
 import json
 import sys
 from collections import Counter

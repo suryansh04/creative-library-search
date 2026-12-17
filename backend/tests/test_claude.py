@@ -1,5 +1,3 @@
-"""Checks our Claude calls against a fake web server, so they are free."""
-
 import json
 from datetime import date
 

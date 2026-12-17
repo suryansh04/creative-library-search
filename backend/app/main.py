@@ -1,5 +1,3 @@
-"""Starts the app: the 30-second timer, the web addresses and the web page."""
-
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -31,8 +29,7 @@ from app.tagger import tag_image
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger(__name__)
 
-
-# Spaces do not count, so that an empty search never goes to Claude.
+# Strip the spaces so a blank search never reaches Claude.
 SearchSentence = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=2, max_length=300)
 ]
@@ -53,7 +50,7 @@ def check_folder_until_stopped(sync: LibrarySync, status: Status, stop: Event) -
             sync.run()
             status.last_error = None
         except Exception as error:
-            # Catch all errors here. If one escapes, the timer stops and nobody sees it.
+            # One uncaught error would silently stop the timer, so catch everything.
             logger.exception("The folder check failed")
             status.last_error = str(error)
         status.is_checking = False

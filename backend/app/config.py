@@ -1,5 +1,3 @@
-"""Settings and fixed values. Keys come from the .env file in the project folder."""
-
 from pathlib import Path
 
 from pydantic import Field, FilePath, SecretStr, ValidationError
@@ -30,5 +28,5 @@ def load_settings() -> Settings:
         problems = "\n".join(
             f"- {str(problem['loc'][0]).upper()}: {problem['msg']}" for problem in error.errors()
         )
-        # "from None" hides the original error, because it can show a key value.
+        # The original error can contain a key, so don't show it.
         raise SystemExit(f"Correct these settings in {PROJECT_DIR / '.env'}:\n{problems}") from None

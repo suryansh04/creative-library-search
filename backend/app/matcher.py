@@ -1,5 +1,3 @@
-"""Finds the images that match a search. No AI here, so the same query gives the same result."""
-
 import re
 from calendar import month_name
 from collections.abc import Callable
@@ -36,7 +34,7 @@ def find_matches(query: SearchQuery, creatives: list[Creative]) -> SearchResults
         return SearchResults(understood_as=[], exact=[], close=[])
 
     exact = [c for c in creatives if all(condition.matches(c) for condition in conditions)]
-    # sort() keeps the order of equal items, so the newest-first order of the library stays.
+    # sort() is stable, so equal matches stay newest first.
     exact.sort(key=lambda creative: _count_words(query.related_words, creative), reverse=True)
     return SearchResults(
         understood_as=[condition.label for condition in conditions],
@@ -154,10 +152,10 @@ def _matches_date(date_filter: DateFilter, creative: Creative) -> bool:
 
     day_in_year, first, last = ((d.month, d.day) for d in (day, start, end))
     if first != last and last == (2, 28):
-        last = (2, 29)  # "February" also includes the leap day.
+        last = (2, 29)  # February includes the leap day.
     if first <= last:
         return first <= day_in_year <= last
-    # The range goes over the new year, such as 20 December to 10 January.
+    # The range crosses new year, like 20 December to 10 January.
     return day_in_year >= first or day_in_year <= last
 
 
@@ -184,12 +182,12 @@ def _count_words(words: list[str], creative: Creative) -> int:
 
 
 def _contains_phrase(text: str, phrase: str) -> bool:
-    """Match full words, so "RAG" does not match "storage"."""
+    # Whole words only, so "RAG" doesn't match "storage".
     phrase = _simplify(phrase)
     return bool(phrase) and f" {phrase} " in f" {_simplify(text)} "
 
 
 def _simplify(text: str) -> str:
-    """Make "Non-Tech" and "non tech" the same, and also "jobs" and "job". Keep C++ and C#."""
+    # "Non-Tech" becomes "non tech" and "jobs" becomes "job", but C++ and C# stay.
     words = re.findall(r"\b[cf]#|\b\w\+\+|\w+", text.lower())
     return " ".join(re.sub(r"(?<=\w\w[^s])s$", "", word) for word in words)

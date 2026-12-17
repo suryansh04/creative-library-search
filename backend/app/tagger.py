@@ -1,5 +1,3 @@
-"""Claude reads one image and returns its tags."""
-
 import base64
 
 import anthropic

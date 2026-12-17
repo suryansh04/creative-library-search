@@ -1,9 +1,3 @@
-"""Compares the saved tags with the correct tags, and measures the cost.
-
-Run the app first, so that the images have tags. Then, in the backend folder:
-python -m evaluation.check_tags
-"""
-
 import json
 from pathlib import Path
 
@@ -24,7 +18,7 @@ CHECKED_FIELDS = [
     "instructor_companies",
 ]
 
-# Claude Haiku 5.5 price in US dollars for one token.
+# Claude Haiku 5.5, in dollars per token.
 INPUT_PRICE = 0.10 / 1_000_000
 OUTPUT_PRICE = 0.50 / 1_000_000
 

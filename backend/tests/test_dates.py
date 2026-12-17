@@ -27,7 +27,7 @@ def test_printed_year_is_not_an_estimate():
     [
         (5, 3, "Thursday", date(2026, 3, 5)),
         (1, 12, "Tuesday", date(2026, 12, 1)),
-        # A class in January can be on an image from December of the year before.
+        # An image from December can advertise a class in January.
         (10, 1, "Sunday", date(2027, 1, 10)),
     ],
 )

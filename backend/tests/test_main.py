@@ -12,7 +12,6 @@ from tests.conftest import make_query
 
 @pytest.fixture
 def web(library, tmp_path):
-    """The web addresses, with the 11 images and without the timer."""
     database = Database(tmp_path / "library.db")
     for creative in library:
         database.save_creative(creative, content_hash="hash")

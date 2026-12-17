@@ -1,5 +1,3 @@
-"""Saves the library in one SQLite file."""
-
 import sqlite3
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -29,7 +27,7 @@ class Database:
 
     @contextmanager
     def _connect(self) -> Iterator[sqlite3.Connection]:
-        # A new connection each time, because the timer and the web page use different threads.
+        # The timer and the web requests run in different threads, so they can't share one.
         connection = sqlite3.connect(self._path)
         connection.row_factory = sqlite3.Row
         try:
@@ -45,7 +43,6 @@ class Database:
             ).fetchone()
 
     def list_creatives(self) -> list[Creative]:
-        """All tagged images that are in the folder now, newest first."""
         with self._connect() as connection:
             rows = connection.execute(
                 "SELECT creative FROM files WHERE in_folder = 1 AND creative IS NOT NULL"
@@ -69,7 +66,6 @@ class Database:
             )
 
     def save_failure(self, file_id: str, name: str, content_hash: str, error: str) -> None:
-        """Count one more failed try. If the image content is new, the count starts again."""
         with self._connect() as connection:
             connection.execute(
                 """
@@ -87,7 +83,6 @@ class Database:
             )
 
     def rename_file(self, file_id: str, name: str) -> None:
-        """Change the name in both places. A failed image has no creative, so that stays empty."""
         with self._connect() as connection:
             connection.execute(
                 "UPDATE files SET name = ?, creative = json_set(creative, '$.name', ?) "

@@ -1,5 +1,3 @@
-"""One full search: Claude reads the sentence, then code finds the images."""
-
 from datetime import datetime
 
 import anthropic

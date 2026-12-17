@@ -1,5 +1,3 @@
-"""One shared way to ask Claude for an answer in a fixed shape."""
-
 from dataclasses import dataclass
 
 import anthropic
@@ -7,20 +5,22 @@ from pydantic import BaseModel, ValidationError
 
 from app.config import CLAUDE_MODEL
 
-# A normal answer has about 300 tokens. A very long one must end before the timeout.
+# Normal answers are around 300 tokens.
 MAX_ANSWER_TOKENS = 4000
-# The default is 10 minutes. A lost connection would stop all tagging and searches for that time.
+# The SDK waits 10 minutes by default, so one lost connection would block all tagging.
 TIMEOUT_SECONDS = 60
-# Claude can use the "bad request" status for these, but the request itself is good.
+# Claude sends these as a 400, but there's nothing wrong with the request.
 ACCOUNT_PROBLEMS = ("credit balance", "usage limits")
 
 
+# Bad key, no credit, rate limit or no network. Not the image's fault, so we try again later.
 class ClaudeUnavailableError(Exception):
-    """The service did not work: bad key, no credit, rate limit or no network."""
+    pass
 
 
+# Claude works, but it can't give a usable answer for this one request.
 class ClaudeAnswerError(Exception):
-    """The service worked, but this request gave no usable answer."""
+    pass
 
 
 def create_client(api_key: str) -> anthropic.Anthropic:

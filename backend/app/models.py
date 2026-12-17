@@ -1,8 +1,3 @@
-"""Data shapes that more than one module uses.
-
-Claude fills in ImageTags and SearchQuery. The field descriptions are part of its instructions.
-"""
-
 from datetime import date, datetime
 from enum import StrEnum
 from typing import Literal
@@ -37,6 +32,8 @@ Theme = Literal["light", "dark"]
 Weekday = Literal["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
 
+# Claude sees the docstrings and descriptions in ImageTags, DateFilter and SearchQuery,
+# so changing them changes the prompt.
 class ImageTags(BaseModel):
     """What Claude reads from one image."""
 
@@ -86,8 +83,6 @@ class ImageTags(BaseModel):
 
 
 class Creative(BaseModel):
-    """One tagged image in the library."""
-
     file_id: str
     name: str
     link: str

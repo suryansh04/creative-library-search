@@ -1,5 +1,3 @@
-"""Compares the Drive folder with the database and tags what is new."""
-
 import logging
 import sqlite3
 from collections.abc import Callable
@@ -36,8 +34,7 @@ class LibrarySync:
                 self.database.rename_file(file.file_id, file.name)
 
     def _tag_file(self, file: DriveFile) -> None:
-        # Only a problem with this one image counts as a failed try. If Drive or Claude is down,
-        # the error stops this check, and the next check tries again.
+        # Only a bad image counts as a failed try. If Drive or Claude is down, we just try later.
         try:
             image = open_image(self.folder.download(file.file_id))
             answer = self.tag_image(make_claude_copy(image))

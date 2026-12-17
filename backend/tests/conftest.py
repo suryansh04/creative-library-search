@@ -70,6 +70,5 @@ def make_creative(name: str, shape: str, class_date: date | None, **tags) -> Cre
 
 @pytest.fixture
 def library() -> list[Creative]:
-    """The 11 test images with their correct tags."""
     images = json.loads(CORRECT_TAGS_FILE.read_text(encoding="utf-8"))
     return [make_creative(image.pop("file"), **image) for image in images]

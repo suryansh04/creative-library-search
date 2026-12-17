@@ -1,9 +1,3 @@
-"""Shows the time from "added to Drive" to "ready to search" for one image.
-
-Add an image to Drive while the app runs. Then, in the backend folder:
-python -m evaluation.check_time "image (104).png"
-"""
-
 import sys
 
 from app.config import DATABASE_PATH

@@ -11,7 +11,7 @@ ZERO_CODING, PYTHON, RAG = "9master.png", "image (91).png", "image (26).png"
 MICROSOFT = "image (31).png"
 A, C = "image (101).png", "image (103).png"
 
-# Searches 1 to 10 of the evaluation. The query is typed by hand, so this checks only our code.
+# Searches 1 to 10 of the evaluation, without Claude, so only our matching is tested.
 SEARCHES = [
     ({"shapes": ["9:16"], "topics": ["Data Science"], "has_person_photo": True}, {A}),
     ({"instructor_names": ["Saurabh Kango"]}, {TABLEAU, PYTHON}),

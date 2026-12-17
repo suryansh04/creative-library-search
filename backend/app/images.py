@@ -1,5 +1,3 @@
-"""Image work that needs no AI: shape, small picture, and the copy that Claude reads."""
-
 import io
 from pathlib import Path
 
@@ -20,19 +18,19 @@ THUMBNAIL_SIZE = 640
 
 
 class ImageError(Exception):
-    """The file is not an image that we can read."""
+    pass
 
 
 def open_image(content: bytes) -> Image.Image:
     try:
         image = ImageOps.exif_transpose(Image.open(io.BytesIO(content)))
         if image.mode.startswith("I;16"):
-            # A direct change from 16-bit grey makes almost all areas white.
+            # Converting 16-bit grey directly turns almost everything white.
             image = image.convert("I").point(lambda level: level / 256).convert("L")
         image = image.convert("RGBA")
     except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
         raise ImageError(f"Cannot read the image: {error}") from error
-    # JPEG has no transparency. Without this, transparent areas become black.
+    # JPEG has no transparency, so clear areas would turn black.
     white = Image.new("RGBA", image.size, "white")
     return Image.alpha_composite(white, image).convert("RGB")
 
@@ -46,7 +44,6 @@ def measure_shape(width: int, height: int) -> Shape:
 
 
 def make_claude_copy(image: Image.Image) -> bytes:
-    """Make a smaller JPEG. It stays sharp enough for small text and it costs less to read."""
     return _to_jpeg(image, CLAUDE_IMAGE_SIZE)
 
 

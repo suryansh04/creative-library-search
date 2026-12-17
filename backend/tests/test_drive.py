@@ -1,5 +1,3 @@
-"""Checks how the app reads Google errors. It does not connect to Google."""
-
 import json
 
 import pytest
@@ -30,7 +28,7 @@ class FakeFiles:
 
 
 def make_folder(status: int, reason: str) -> DriveFolder:
-    folder = DriveFolder.__new__(DriveFolder)  # Skips the sign-in.
+    folder = DriveFolder.__new__(DriveFolder)  # skips the sign-in
     folder._files = FakeFiles(FakeRequest(status, reason))
     folder._folder_id = "folder"
     return folder

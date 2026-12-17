@@ -1,5 +1,3 @@
-"""Claude changes a search sentence into filters and related words."""
-
 import json
 from datetime import date
 

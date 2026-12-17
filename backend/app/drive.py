@@ -1,5 +1,3 @@
-"""The only module that talks to Google Drive."""
-
 from datetime import datetime
 from pathlib import Path
 
@@ -17,11 +15,11 @@ FILE_FIELDS = "id, name, webViewLink, createdTime, modifiedTime, md5Checksum"
 
 
 class DriveError(Exception):
-    """Google Drive did not give us what we asked for."""
+    pass
 
 
 class DriveFileError(Exception):
-    """Drive works, but it does not let us download this one file."""
+    pass
 
 
 class DriveFile(BaseModel):
@@ -66,7 +64,7 @@ class DriveFolder:
 
 
 def _is_file_problem(error: BaseException | None) -> bool:
-    # Google also uses 403 when the app sends too many requests. That is not a file problem.
+    # Google also sends 403 for rate limits, and that isn't the file's fault.
     return (
         isinstance(error, HttpError)
         and error.status_code in (403, 404)
