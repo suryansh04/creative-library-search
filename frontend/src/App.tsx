@@ -1,5 +1,5 @@
 import { useReducedMotion } from "motion/react"
-import { useState } from "react"
+import { useMemo, useState } from "react"
 
 import { CreativeCard, findCardPlaces } from "@/components/CreativeCard"
 import { CreativeDialog } from "@/components/CreativeDialog"
@@ -25,6 +25,7 @@ export function App() {
   const [orbit, setOrbit] = useState<Orbit | null>(null)
   const prefersLessMotion = useReducedMotion()
   const [openCreative, setOpenCreative] = useState<Creative | null>(null)
+  const suggestions = useMemo(() => findCommonTags(creatives ?? []), [creatives])
 
   function searchFor(newSentence: string) {
     setSentence(newSentence)
@@ -54,7 +55,7 @@ export function App() {
             creative={creative}
             notMatched={notMatched}
             isImageHidden={orbit?.images.some((image) => image.file_id === creative.file_id) ?? false}
-            onOpen={() => setOpenCreative(creative)}
+            onOpen={setOpenCreative}
           />
         ))}
       />
@@ -114,7 +115,7 @@ export function App() {
       />
       <main className="relative space-y-6 pt-4">
         {state.step === "idle" && (
-          <Suggestions suggestions={findCommonTags(creatives ?? [])} onPick={searchFor} />
+          <Suggestions suggestions={suggestions} onPick={searchFor} />
         )}
         {showContent()}
         {orbit && (
@@ -131,4 +132,6 @@ export function App() {
   )
 }
 
-const withNoMismatch = (creative: Creative): CloseResult => ({ creative, not_matched: [] })
+// One shared list. A new list each time would make every card render again.
+const NO_MISMATCH: string[] = []
+const withNoMismatch = (creative: Creative): CloseResult => ({ creative, not_matched: NO_MISMATCH })

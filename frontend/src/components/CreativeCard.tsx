@@ -1,15 +1,15 @@
 import { ArrowUpRight } from "lucide-react"
-import { useState } from "react"
+import { memo, useState } from "react"
 
 import { thumbnailAddress, type Creative } from "@/lib/api"
 import { describeDate } from "@/lib/dates"
 
 type Props = {
   creative: Creative
-  notMatched?: string[]
+  notMatched: string[]
   /** True while the search animation brings the image to this card. */
   isImageHidden: boolean
-  onOpen: () => void
+  onOpen: (creative: Creative) => void
 }
 
 /** Gives the place on the screen of each image that has a card now. */
@@ -18,14 +18,20 @@ export function findCardPlaces(): Map<string, DOMRect> {
   return new Map([...images].map((image) => [image.dataset.fileId!, image.getBoundingClientRect()]))
 }
 
-export function CreativeCard({ creative, notMatched = [], isImageHidden, onOpen }: Props) {
+/** Memo: without it, each letter in the search box renders all cards of the library again. */
+export const CreativeCard = memo(function CreativeCard({
+  creative,
+  notMatched,
+  isImageHidden,
+  onOpen,
+}: Props) {
   // A card that starts in the search animation already has its movement. Only its text fades in.
   const [isFromSearch] = useState(isImageHidden)
   return (
     <article className={`group ${isFromSearch ? "" : "animate-appear"}`}>
       <button
         type="button"
-        onClick={onOpen}
+        onClick={() => onOpen(creative)}
         aria-label={`Show the tags of ${creative.name}`}
         className={`block w-full overflow-hidden rounded-lg transition-shadow duration-300 outline-none hover:shadow-xl focus-visible:ring-3 focus-visible:ring-ring ${
           isImageHidden ? "opacity-0" : ""
@@ -63,4 +69,4 @@ export function CreativeCard({ creative, notMatched = [], isImageHidden, onOpen 
       </div>
     </article>
   )
-}
+})
