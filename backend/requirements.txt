@@ -1,0 +1,20 @@
+# Web server
+fastapi==0.168.1
+uvicorn==0.58.0
+
+# Claude API
+anthropic==2.22.0
+
+# Google Drive
+google-api-python-client==2.204.1
+google-auth==2.63.7
+
+# Images
+pillow==13.0.0
+
+# Settings from .env
+pydantic-settings==2.16.4
+
+# Development only
+pytest==9.2.0
+ruff==0.17.7

@@ -1,0 +1,10 @@
+private/
+.env
+*.json.key
+service-account*.json
+*.db
+data/
+node_modules/
+dist/
+.venv/
+__pycache__/
