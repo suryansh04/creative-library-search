@@ -7,6 +7,11 @@ import { Input } from "@/components/watermelon-ui/input"
 const MIN_LENGTH = 2
 const MAX_LENGTH = 300
 
+// A long sentence gets smaller letters, so that a person can read all of it.
+const LONG_SENTENCE = 30
+const NORMAL_SIZE = "clamp(2.5rem, 6.2vw, 5.75rem)"
+const LONG_SENTENCE_SIZE = "clamp(1.5rem, 3.5vw, 3.75rem)"
+
 type Props = {
   sentence: string
   isSearching: boolean
@@ -32,7 +37,8 @@ export function SearchBar({ sentence, isSearching, onChange, onSearch, onClear }
         value={sentence}
         onChange={(event) => (event.target.value ? onChange(event.target.value) : onClear())}
         onKeyDown={(event) => event.key === "Escape" && onClear()}
-        className="h-auto rounded-none border-0 bg-transparent px-0 pt-2 pb-4 font-serif text-[clamp(2.5rem,6.2vw,5.75rem)] leading-tight tracking-tight text-foreground italic shadow-none placeholder:text-placeholder focus-visible:ring-0 sm:pr-44 md:text-[clamp(2.5rem,6.2vw,5.75rem)]"
+        style={{ fontSize: sentence.length > LONG_SENTENCE ? LONG_SENTENCE_SIZE : NORMAL_SIZE }}
+        className="h-[clamp(4.6rem,9.2vw,8.7rem)] rounded-none border-0 bg-transparent px-0 pt-2 pb-4 font-serif tracking-tight text-foreground italic shadow-none transition-[font-size] duration-300 placeholder:text-placeholder focus-visible:ring-0 sm:pr-44"
       />
       {sentence && (
         <div className="absolute right-0 bottom-full flex items-center gap-2 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2">
