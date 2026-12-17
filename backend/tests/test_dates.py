@@ -39,6 +39,10 @@ def test_no_weekday_uses_the_year_of_the_file():
     assert find_class_date(5, 3, None, None, FILE_DATE) == (date(2026, 3, 5), True)
 
 
+def test_leap_day_with_no_weekday_uses_the_nearest_leap_year():
+    assert find_class_date(29, 2, None, None, FILE_DATE) == (date(2028, 2, 29), True)
+
+
 @pytest.mark.parametrize(("day", "month"), [(None, 3), (5, None), (31, 2)])
 def test_missing_or_impossible_date_gives_no_date(day, month):
     assert find_class_date(day, month, None, None, FILE_DATE) == (None, False)

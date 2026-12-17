@@ -57,11 +57,14 @@ class ImageTags(BaseModel):
         description="The main background of the image as a whole. If one part is light and "
         "one part is dark, use the part with the headline."
     )
-    class_day: int | None = Field(description="Day of the month of the class, if shown.")
+    class_day: int | None = Field(
+        description="Day of the month of the class, if shown. The images are from India, so the "
+        "day is before the month: 05.03.26 is 5 March 2026."
+    )
     class_month: int | None = Field(description="Month number of the class, if shown.")
     class_weekday: Weekday | None = Field(description="Weekday of the class, if shown.")
     class_year: int | None = Field(
-        description="Year of the class, only if the image shows it. Never guess it."
+        description="Year of the class, only if the image shows it. '26 means 2026. Never guess it."
     )
     class_time: str | None = Field(description="Time of the class as shown.")
     instructor_names: list[str] = Field(

@@ -29,11 +29,15 @@ def find_class_date(
 
     years = range(file_date.year - YEARS_TO_TRY, file_date.year + YEARS_TO_TRY + 1)
     candidates = [made for year in years if (made := _make_date(year, month, day))]
-    matches = [c for c in candidates if WEEKDAYS[c.weekday()] == weekday]
-    if matches:
-        return min(matches, key=lambda match: abs(match - file_date)), True
-    same_year_date = _make_date(file_date.year, month, day)
-    return same_year_date, same_year_date is not None
+    # Use the first rule that gives a date. The last one is only for 29 February.
+    matches = (
+        [c for c in candidates if WEEKDAYS[c.weekday()] == weekday]
+        or [c for c in candidates if c.year == file_date.year]
+        or candidates
+    )
+    if not matches:
+        return None, False
+    return min(matches, key=lambda match: abs(match - file_date)), True
 
 
 def _make_date(year: int, month: int, day: int) -> date | None:
