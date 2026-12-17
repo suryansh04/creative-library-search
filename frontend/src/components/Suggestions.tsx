@@ -25,7 +25,7 @@ type Props = { suggestions: Suggestion[]; onPick: (sentence: string) => void }
 
 export function Suggestions({ suggestions, onPick }: Props) {
   return (
-    <div className="flex flex-wrap gap-3" aria-label="Common tags">
+    <div className="flex flex-wrap gap-3" role="group" aria-label="Common tags">
       {suggestions.map(({ text, kind }) => {
         const Icon = ICONS[kind]
         return (
