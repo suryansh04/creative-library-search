@@ -110,7 +110,8 @@ export function SearchOrbit({ creatives, startPlaces, isSearching, onSettled }: 
       })
 
       if (isStill) settled.current()
-      else frame = requestAnimationFrame(draw)
+      // Do not stop here. A new search can start before React removes this component.
+      frame = requestAnimationFrame(draw)
     }
 
     // The first frame must be ready before the browser shows the page without the cards.
