@@ -1,9 +1,7 @@
-/** The position maths of the search animation. No React here. */
-
-/** The centre of an image in the window, in pixels. `turn` is in degrees. */
+// x and y are the centre of the image in pixels, turn is in degrees.
 export type Pose = { x: number; y: number; width: number; turn: number; opacity: number }
 
-/** The size of the window, and the top of the part below the search box. */
+// top is where the space below the search box starts.
 export type Stage = { width: number; height: number; top: number }
 
 export type Slot = { angle: number; radius: number; size: number }
@@ -12,9 +10,9 @@ export type Spring = { value: number; speed: number }
 
 export const SLOT_COUNT = 42
 
-// This angle puts points evenly around a centre, with no lines and no gaps. Sunflowers use it.
+// The angle sunflowers use for their seeds. It spreads points evenly, with no visible lines.
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
-// Keeps the centre empty for the text.
+// Leaves room in the middle for the text.
 const EMPTY_CENTRE_SLOTS = 2.5
 
 const SPIN_SPEED = 0.3
@@ -28,15 +26,14 @@ const LARGEST_LEAN = 20
 const AWAY_DISTANCE = 1.3
 const FADE_DISTANCE = 100
 
-/** Gives the fixed places on the turning wheel, from the centre to the edge. */
 export const SLOTS: Slot[] = Array.from({ length: SLOT_COUNT }, (_, index) => ({
   angle: (index * GOLDEN_ANGLE) % (2 * Math.PI),
   radius: Math.sqrt((index + EMPTY_CENTRE_SLOTS) / (SLOT_COUNT + EMPTY_CENTRE_SLOTS)),
-  // Small size differences make the wheel look natural.
+  // Slightly different sizes look more natural.
   size: 0.88 + 0.24 * ((index * 0.618) % 1),
 }))
 
-/** How far the wheel has turned. It starts fast and then slows to a constant speed. */
+// Starts fast, then settles into a steady spin.
 export function findWheelAngle(seconds: number): number {
   return SPIN_SPEED * seconds + START_BOOST * BOOST_SECONDS * (1 - Math.exp(-seconds / BOOST_SECONDS))
 }
@@ -51,14 +48,13 @@ export function findWheelPose(slot: Slot, wheelAngle: number, stage: Stage): Pos
       mix(SMALLEST_WIDTH, LARGEST_WIDTH, slot.radius) *
       slot.size *
       limit(wheelRadius / FULL_SIZE_RADIUS, 0.5, 1),
-    // The images lean like the parts of a fan. They are never upside down, so you can read them.
+    // Lean like a fan, but never upside down.
     turn: LARGEST_LEAN * Math.cos(angle),
-    // Pale near the centre, so the wheel looks deep.
+    // Paler near the centre, for some depth.
     opacity: mix(0.4, 1, smoothStep((slot.radius - 0.15) / 0.35)),
   }
 }
 
-/** The place of an image that leaves: farther from the centre, smaller and invisible. */
 export function findAwayPose(pose: Pose, stage: Stage): Pose {
   return {
     ...pose,
@@ -79,27 +75,22 @@ export function findCardPose(card: DOMRect): Pose {
   }
 }
 
-/** The wheel continues to turn during the mix, so each image moves on a soft curve. */
 export function mixPoses(from: Pose, to: Pose, amount: number): Pose {
   return {
     x: mix(from.x, to.x, amount),
     y: mix(from.y, to.y, amount),
-    // Each step changes the size by the same ratio. The eye sees this as constant growth.
+    // Growing by the same ratio each step looks smoother than growing by the same amount.
     width: from.width * (to.width / from.width) ** amount,
     turn: mix(from.turn, to.turn, amount),
     opacity: mix(from.opacity, to.opacity, amount),
   }
 }
 
-/** Makes an image invisible before it reaches the search box. */
 export function fadeNearSearchBox(y: number, stage: Stage): number {
   return smoothStep((y - stage.top) / FADE_DISTANCE)
 }
 
-/**
- * Moves a spring to its target with no bounce. The speed never jumps, also if the target changes
- * during the movement. This is the exact solution, so a slow screen shows the same movement.
- */
+// A spring with no bounce. Solved exactly, so it looks the same at any frame rate.
 export function moveSpring(spring: Spring, target: number, stiffness: number, seconds: number): Spring {
   const distance = spring.value - target
   const push = spring.speed + stiffness * distance
@@ -110,10 +101,7 @@ export function moveSpring(spring: Spring, target: number, stiffness: number, se
   }
 }
 
-/**
- * Gives each start place the slot that is nearest in direction, so the images do not cross.
- * The result has one slot number for each start place.
- */
+// Pairs images and slots in order of angle, so the images don't cross on the way.
 export function assignSlots(startAngles: number[]): number[] {
   const sortByAngle = (angles: number[]) =>
     angles.map((_, index) => index).sort((a, b) => angles[a] - angles[b])
@@ -125,7 +113,7 @@ export function assignSlots(startAngles: number[]): number[] {
   return assigned
 }
 
-/** Chooses the image for a copy: the one whose nearest equal image is farthest away. */
+// Picks the image whose copies are furthest away, so equal images never sit together.
 export function findMostDistant(slot: Slot, slotsOfImages: Slot[][]): number {
   const distances = slotsOfImages.map((slots) =>
     Math.min(...slots.map((other) => findDistance(slot, other))),

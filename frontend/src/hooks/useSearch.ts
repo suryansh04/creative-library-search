@@ -21,7 +21,7 @@ export function useSearch() {
       const results = await searchCreatives(sentence, current.signal)
       if (!current.signal.aborted) setState({ step: "done", results })
     } catch {
-      // A new search or a clear stops the old request. That is not a failure.
+      // Aborted means a newer search or a clear, so it isn't a failure.
       if (!current.signal.aborted) setState({ step: "failed" })
     }
   }

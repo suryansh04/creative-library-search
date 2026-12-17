@@ -13,7 +13,7 @@ import { describeDate, formatDay } from "@/lib/dates"
 type Props = { openCreative: Creative | null; onClose: () => void }
 
 export function CreativeDialog({ openCreative, onClose }: Props) {
-  // Keeps the last image, so that it stays on the screen during the closing movement.
+  // Keep the last image so it doesn't vanish while the dialog closes.
   const [creative, setCreative] = useState(openCreative)
   if (openCreative && openCreative !== creative) setCreative(openCreative)
   const openedFrom = useRef<Element>(null)
@@ -22,14 +22,14 @@ export function CreativeDialog({ openCreative, onClose }: Props) {
     <Dialog open={openCreative !== null} onOpenChange={(isOpen) => !isOpen && onClose()}>
       {creative && (
         <DialogContent
-          // Radix gives the focus back only to its own trigger button. Here, a card opens the dialog.
+          // Radix only returns focus to its own trigger, and we open the dialog from a card.
           onOpenAutoFocus={() => {
             openedFrom.current = document.activeElement
           }}
           onCloseAutoFocus={() => {
             if (openedFrom.current instanceof HTMLElement) openedFrom.current.focus()
           }}
-          // Short, because the page takes no clicks until the dialog is gone.
+          // Keep it quick, the page can't be clicked until this ends.
           exit={{ opacity: 0, transform: "perspective(500px) scale(0.95)", transition: { duration: 0.2 } }}
           className="max-h-[90dvh] gap-0 overflow-y-auto border-0 bg-card p-0 sm:max-w-5xl md:grid-cols-[3fr_2fr]"
         >
@@ -68,7 +68,6 @@ export function CreativeDialog({ openCreative, onClose }: Props) {
   )
 }
 
-/** Gives only the tags that the image has. */
 function listDetails(creative: Creative): [string, string][] {
   const { tags } = creative
   const date = `${describeDate(creative)}${

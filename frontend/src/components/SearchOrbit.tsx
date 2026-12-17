@@ -19,14 +19,13 @@ import {
   type Stage,
 } from "@/lib/orbit"
 
-// Only these images can move between the cards and the wheel. Copies of them fill the wheel.
+// Only these move between the cards and the wheel. Copies fill the rest of it.
 export const MAX_MOVING_IMAGES = 24
 const GATHER_STIFFNESS = 7
 const SETTLE_STIFFNESS = 12
 const LEAVE_STIFFNESS = 14
-// The target also moves softly. Without this, the images start with a jerk.
+// Ease the target too, otherwise the images start with a jerk.
 const TARGET_STIFFNESS = 17
-// The images start one after the other, from the top left of the page.
 const STAGGER_SECONDS = 0.15
 const ALMOST_ZERO = 0.002
 const LONGEST_FRAME_SECONDS = 0.05
@@ -40,24 +39,19 @@ type Tile = {
   creative: Creative
   isCopy: boolean
   slot: Slot
-  /** 0 = on its card (or gone). 1 = on the wheel. */
+  // 0 = on its card (or gone), 1 = on the wheel
   onWheel: Spring
   target: number
 }
 
 type Props = {
-  /** The images that can move to a card. There is at least one. */
   creatives: Creative[]
-  /** Where each card was on the screen when the last search started. */
   startPlaces: Map<string, DOMRect>
   isSearching: boolean
   onSettled: () => void
 }
 
-/**
- * During a search, the images shrink and join a turning wheel. After it, each image that has a
- * card grows into the place of that card, and the other images move out and fade.
- */
+// Images join a spinning wheel during a search, then the matches grow back into their cards.
 export function SearchOrbit({ creatives, startPlaces, isSearching, onSettled }: Props) {
   const [tiles] = useState(() => createTiles(creatives, startPlaces))
   const stageElement = useRef<HTMLDivElement>(null)
@@ -85,7 +79,7 @@ export function SearchOrbit({ creatives, startPlaces, isSearching, onSettled }: 
       lastFrameAt = now
       const { isSearching, startedAt } = phase.current
       const secondsInPhase = (now - startedAt) / 1000
-      // Read all places before the first change, so the browser calculates the layout one time.
+      // Read all positions before changing styles, so the browser does layout only once.
       const stage = readStage(stageElement.current!)
       const cards = isSearching ? homePlaces.current : findCardPlaces()
       const wheelAngle = findWheelAngle(Math.max(0, now - firstFrameAt) / 1000)
@@ -110,11 +104,11 @@ export function SearchOrbit({ creatives, startPlaces, isSearching, onSettled }: 
       })
 
       if (isStill) settled.current()
-      // Do not stop here. A new search can start before React removes this component.
+      // Keep going, a new search can start before React unmounts this.
       frame = requestAnimationFrame(draw)
     }
 
-    // The first frame must be ready before the browser shows the page without the cards.
+    // Draw the first frame before the browser paints, so the images don't blink.
     draw(firstFrameAt)
     return () => cancelAnimationFrame(frame)
   }, [tiles])
@@ -141,14 +135,13 @@ export function SearchOrbit({ creatives, startPlaces, isSearching, onSettled }: 
 
 function readStage(element: HTMLElement): Stage {
   return {
-    // The body keeps its width when the scroll bar goes away, so the wheel does not jump.
+    // Unlike the window, the body keeps its width when the scroll bar goes away.
     width: document.body.clientWidth,
     height: window.innerHeight,
     top: Math.max(0, element.getBoundingClientRect().top),
   }
 }
 
-/** The first slots, near the centre, are for the images that can move to a card. */
 function createTiles(moving: Creative[], startPlaces: Map<string, DOMRect>): Tile[] {
   const startAngles = moving.map((creative, index) => {
     const place = startPlaces.get(creative.file_id)
@@ -185,7 +178,7 @@ function showTile(image: HTMLImageElement, tile: Tile, pose: Pose, hasCard: bool
 
   image.style.transform = `translate3d(${pose.x}px, ${pose.y}px, 0) translate(-50%, -50%) rotate(${pose.turn}deg) scale(${scale})`
   image.style.opacity = pose.opacity.toFixed(3)
-  // The scale also makes the corners smaller. This keeps them round.
+  // Scaling shrinks the corners too, so undo that.
   image.style.borderRadius = `${(corner / scale).toFixed(1)}px`
   image.style.zIndex = hasCard ? "1" : "0"
 }

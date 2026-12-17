@@ -5,7 +5,7 @@ import { useColumnCount } from "@/hooks/useColumnCount"
 
 const SKELETON_HEIGHTS = ["h-72", "h-96", "h-64", "h-80", "h-80", "h-64", "h-96", "h-72"]
 
-/** Puts cards in columns from left to right, so the best match is always first. */
+// Fills the columns from left to right, so the best match always comes first.
 export function CreativeGrid({ cards }: { cards: ReactNode[] }) {
   const columnCount = useColumnCount()
   const columns = Array.from({ length: columnCount }, (_, column) =>

@@ -3,11 +3,10 @@ import { useRef, type FormEvent } from "react"
 
 import { Input } from "@/components/watermelon-ui/input"
 
-// The backend accepts 2 to 300 characters.
+// Same limits as the backend.
 const MIN_LENGTH = 2
 const MAX_LENGTH = 300
 
-// A long sentence gets smaller letters, so that a person can read all of it.
 const LONG_SENTENCE = 30
 const NORMAL_SIZE = "clamp(2.5rem, 6.2vw, 5.75rem)"
 const LONG_SENTENCE_SIZE = "clamp(1.5rem, 3.5vw, 3.75rem)"
@@ -26,13 +25,13 @@ export function SearchBar({ sentence, isSearching, onChange, onSearch, onClear }
   function submit(event: FormEvent) {
     event.preventDefault()
     const trimmed = sentence.trim()
-    // The backend counts an emoji as one character. "length" counts it as two.
+    // .length counts an emoji as two characters, but the backend counts one.
     if ([...trimmed].length >= MIN_LENGTH) onSearch(trimmed)
   }
 
   function clear() {
     onClear()
-    // The clear button goes away, so put the cursor back in the search box.
+    // The clear button disappears, so move the focus back to the input.
     input.current?.focus()
   }
 

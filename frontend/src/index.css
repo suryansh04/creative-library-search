@@ -19,7 +19,7 @@
   src: url("/fonts/nunito.woff2") format("woff2");
 }
 
-/* The Watermelon parts use these colour names. */
+/* The Watermelon components expect these names. */
 @theme {
   --font-sans: "Nunito", sans-serif;
   --font-serif: "Linden Hill", serif;
@@ -51,11 +51,11 @@
 
 @layer base {
   :root {
-    /* The circle uses the part of the window below the search box. */
+    /* The space below the search box. */
     --orbit-height: max(24rem, calc(100dvh - 14rem));
   }
   html {
-    /* Keeps the page still when the scroll bar appears. */
+    /* Stops the page from shifting when the scroll bar appears. */
     scrollbar-gutter: stable;
   }
   * {

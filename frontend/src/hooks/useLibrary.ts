@@ -4,7 +4,6 @@ import { fetchCreatives, fetchStatus, type Creative, type LibraryStatus } from "
 
 const STATUS_INTERVAL_MS = 3000
 
-/** Keeps the library up to date, so a new image appears without a page refresh. */
 export function useLibrary() {
   const [creatives, setCreatives] = useState<Creative[] | null>(null)
   const [status, setStatus] = useState<LibraryStatus | null>(null)
@@ -18,7 +17,7 @@ export function useLibrary() {
     async function refresh() {
       try {
         const newStatus = await fetchStatus()
-        // Get the full list only when a check is complete or a new image has tags.
+        // Only reload the full list when something may have changed.
         const version = `${newStatus.last_check} ${newStatus.tagged}`
         const newCreatives = version === loadedVersion ? null : await fetchCreatives()
         if (!isActive) return

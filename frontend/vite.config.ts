@@ -7,6 +7,6 @@ const BACKEND = "http://127.0.0.1:8000"
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": "/src" } },
-  // Only for "npm run dev". The built page comes from the backend itself.
+  // Only for npm run dev. Otherwise the backend serves the built page.
   server: { proxy: { "/api": BACKEND, "/thumbnails": BACKEND } },
 })

@@ -14,14 +14,13 @@ import { useSearch } from "@/hooks/useSearch"
 import type { CloseResult, Creative } from "@/lib/api"
 import { findCommonTags } from "@/lib/suggestions"
 
-/** The images that move in the search animation, and where each card was when the search started. */
 type Orbit = { images: Creative[]; startPlaces: Map<string, DOMRect> }
 
 export function App() {
   const { creatives, status, isOffline } = useLibrary()
   const { state, search, clear } = useSearch()
   const [sentence, setSentence] = useState("")
-  // Null when there is no animation.
+  // null when no animation is running
   const [orbit, setOrbit] = useState<Orbit | null>(null)
   const prefersLessMotion = useReducedMotion()
   const [openCreative, setOpenCreative] = useState<Creative | null>(null)
@@ -32,9 +31,9 @@ export function App() {
     if (!prefersLessMotion && creatives?.length) {
       const places = findCardPlaces()
       setOrbit((current) => ({
-        // A new image from Drive must not change the wheel while it turns.
+        // New images from Drive shouldn't change the wheel while it spins.
         images: current?.images ?? creatives.slice(0, MAX_MOVING_IMAGES),
-        // There are no cards while a search runs. Then keep the places from before.
+        // Searching again during an animation: the cards are gone, so keep their old places.
         startPlaces: current && places.size === 0 ? current.startPlaces : places,
       }))
     }
@@ -135,6 +134,6 @@ export function App() {
   )
 }
 
-// One shared list. A new list each time would make every card render again.
+// Shared, because a new array each time would re-render every card.
 const NO_MISMATCH: string[] = []
 const withNoMismatch = (creative: Creative): CloseResult => ({ creative, not_matched: NO_MISMATCH })

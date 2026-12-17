@@ -2,7 +2,7 @@ import type { Creative } from "@/lib/api"
 
 export type SuggestionKind = "topic" | "theme" | "person" | "guidance" | "testimonial" | "shape" | "company"
 
-/** The text is also the search sentence, so a person sees how to write a search. */
+// The text is also the sentence that gets searched.
 export type Suggestion = { text: string; kind: SuggestionKind }
 
 const MAX_SUGGESTIONS = 8
@@ -13,7 +13,7 @@ const SHAPE_NAMES: Record<string, string> = {
   "16:9": "Landscape",
 }
 
-/** Gives the most common tags in the library. Omits a tag that only one image or all images have. */
+// Tags that only one image has, or that every image has, don't help anyone search.
 export function findCommonTags(creatives: Creative[]): Suggestion[] {
   const counts = new Map<string, Suggestion & { count: number }>()
   for (const creative of creatives) {

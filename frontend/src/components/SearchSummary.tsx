@@ -1,7 +1,6 @@
 import { Badge } from "@/components/watermelon-ui/badge"
 import type { SearchResults } from "@/lib/api"
 
-/** Shows what the app understood, and says clearly if no image matches fully. */
 export function SearchSummary({ results }: { results: SearchResults }) {
   const { understood_as: understoodAs, exact, close } = results
 

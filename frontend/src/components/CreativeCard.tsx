@@ -7,25 +7,23 @@ import { describeDate } from "@/lib/dates"
 type Props = {
   creative: Creative
   notMatched: string[]
-  /** True while the search animation brings the image to this card. */
   isImageHidden: boolean
   onOpen: (creative: Creative) => void
 }
 
-/** Gives the place on the screen of each image that has a card now. */
 export function findCardPlaces(): Map<string, DOMRect> {
   const images = document.querySelectorAll<HTMLImageElement>("img[data-file-id]")
   return new Map([...images].map((image) => [image.dataset.fileId!, image.getBoundingClientRect()]))
 }
 
-/** Memo: without it, each letter in the search box renders all cards of the library again. */
+// Without memo, every letter typed in the search box re-renders the whole library.
 export const CreativeCard = memo(function CreativeCard({
   creative,
   notMatched,
   isImageHidden,
   onOpen,
 }: Props) {
-  // A card that starts in the search animation already has its movement. Only its text fades in.
+  // After a search the image flies in by itself, so only the text needs to fade in.
   const [isFromSearch] = useState(isImageHidden)
   return (
     <article className={`group ${isFromSearch ? "" : "animate-appear"}`}>
