@@ -127,7 +127,7 @@ export function App() {
           />
         )}
       </main>
-      <CreativeDialog creative={openCreative} onClose={() => setOpenCreative(null)} />
+      <CreativeDialog openCreative={openCreative} onClose={() => setOpenCreative(null)} />
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react"
+import { useRef, useState } from "react"
 
 import {
   Dialog,
@@ -9,13 +10,29 @@ import {
 import { thumbnailAddress, type Creative } from "@/lib/api"
 import { describeDate, formatDay } from "@/lib/dates"
 
-type Props = { creative: Creative | null; onClose: () => void }
+type Props = { openCreative: Creative | null; onClose: () => void }
 
-export function CreativeDialog({ creative, onClose }: Props) {
+export function CreativeDialog({ openCreative, onClose }: Props) {
+  // Keeps the last image, so that it stays on the screen during the closing movement.
+  const [creative, setCreative] = useState(openCreative)
+  if (openCreative && openCreative !== creative) setCreative(openCreative)
+  const openedFrom = useRef<Element>(null)
+
   return (
-    <Dialog open={creative !== null} onOpenChange={(isOpen) => !isOpen && onClose()}>
+    <Dialog open={openCreative !== null} onOpenChange={(isOpen) => !isOpen && onClose()}>
       {creative && (
-        <DialogContent className="max-h-[90dvh] gap-0 overflow-y-auto border-0 bg-card p-0 sm:max-w-5xl md:grid-cols-[3fr_2fr]">
+        <DialogContent
+          // Radix gives the focus back only to its own trigger button. Here, a card opens the dialog.
+          onOpenAutoFocus={() => {
+            openedFrom.current = document.activeElement
+          }}
+          onCloseAutoFocus={() => {
+            if (openedFrom.current instanceof HTMLElement) openedFrom.current.focus()
+          }}
+          // Short, because the page takes no clicks until the dialog is gone.
+          exit={{ opacity: 0, transform: "perspective(500px) scale(0.95)", transition: { duration: 0.2 } }}
+          className="max-h-[90dvh] gap-0 overflow-y-auto border-0 bg-card p-0 sm:max-w-5xl md:grid-cols-[3fr_2fr]"
+        >
           <div className="flex items-center justify-center bg-background p-6">
             <img
               src={thumbnailAddress(creative)}
