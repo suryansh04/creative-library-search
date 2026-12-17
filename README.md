@@ -91,11 +91,18 @@ The searches, the correct answers and the saved outputs are in [`backend/evaluat
 
 ## Run locally
 
-**You need:** Python 3.12, Node.js 20.19+ or 22.12+, a [Claude API key](https://platform.claude.com) and a Google account.
+**You need:** Git, Python 3.12, Node.js 20.19+ or 22.12+, a [Claude API key](https://platform.claude.com) and a Google account.
 
-**1. Drive access.** In [Google Cloud](https://console.cloud.google.com), turn on the Google Drive API. Make a service account and download its JSON key. Share your Drive folder with the service account email, as Viewer.
+**1. Get the code.**
 
-**2. Settings.** Copy `.env.example` to `.env` and fill in the values.
+```bash
+git clone https://github.com/suryansh04/creative-library-search
+cd creative-library-search
+```
+
+**2. Drive access.** In [Google Cloud](https://console.cloud.google.com), turn on the Google Drive API. Make a service account and download its JSON key. Share your Drive folder with the service account email, as Viewer.
+
+**3. Settings.** In the project folder, copy `.env.example` to `.env` and fill in the values.
 
 | Variable | What it is |
 | --- | --- |
@@ -103,7 +110,7 @@ The searches, the correct answers and the saved outputs are in [`backend/evaluat
 | `GOOGLE_KEY_FILE` | The full path of the JSON key. Keep the file outside this project. |
 | `DRIVE_FOLDER_ID` | The last part of the Drive folder link |
 
-**3. Install.** These commands are for Windows. On Mac or Linux, use `.venv/bin/python`.
+**4. Install.** Stay in the project folder. These commands are for Windows. On Mac or Linux, use `.venv/bin/python`.
 
 ```bash
 python -m venv .venv
@@ -113,14 +120,16 @@ npm ci
 npm run build
 ```
 
-**4. Start.**
+**5. Start.**
 
 ```bash
 cd ..\backend
-..\.venv\Scripts\python -m uvicorn app.main:app   # http://127.0.0.1:8000
+..\.venv\Scripts\python -m uvicorn app.main:app
 ```
 
-**5. Check.** Run these in `backend`, after the images have tags. The last two need my 11 test images.
+Open http://127.0.0.1:8000. The first tags need about one minute.
+
+**6. Check.** Run these in `backend`, in a second terminal, after the images have tags. The last two need my 11 test images.
 
 ```bash
 ..\.venv\Scripts\python -m pytest
