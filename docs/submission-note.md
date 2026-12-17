@@ -24,12 +24,12 @@ I made the decisions, and I checked the work at each milestone. Claude Code wrot
 
 ## How many searches worked
 
-| Searches | First run | Last 3 runs |
+| Searches | First run | 4 runs of the last version |
 | --- | --- | --- |
-| 10 normal searches | 10 of 10 | 10, 10 and 10 of 10 |
-| 3 harder searches | 1 of 3 | 2, 1 and 2 of 3 |
+| 10 normal searches | 10 of 10 | 10 of 10 each time |
+| 3 harder searches | 1 of 3 | 2, 1, 2 and 1 of 3 |
 
-After the first run, I also used 12 new searches, so that I did not improve the app only for my own test. They went from 9 of 12 to 11, 11 and 12 of 12. I used them to find errors, so they are not a fully independent test.
+After the first run, I also used 12 new searches, so that I did not improve the app only for my own test. They went from 9 of 12 to 11, 11 and 12 of 12 in 3 runs. I used them to find errors, so they are not a fully independent test.
 
 ## Running cost
 
