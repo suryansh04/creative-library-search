@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react"
 import { memo, useState } from "react"
 
-import { thumbnailAddress, type Creative } from "@/lib/api"
+import { pictureRatio, thumbnailAddress, type Creative } from "@/lib/api"
 import { describeDate } from "@/lib/dates"
 
 type Props = {
@@ -41,6 +41,8 @@ export const CreativeCard = memo(function CreativeCard({
           src={thumbnailAddress(creative)}
           data-file-id={creative.file_id}
           alt={creative.name}
+          loading="lazy"
+          style={{ aspectRatio: pictureRatio(creative) }}
           className="w-full transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </button>

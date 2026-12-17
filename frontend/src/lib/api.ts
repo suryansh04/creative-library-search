@@ -58,3 +58,7 @@ export const searchCreatives = (sentence: string, signal: AbortSignal) =>
 /** The tag time makes the browser load a new picture when the image changes in Drive. */
 export const thumbnailAddress = (creative: Creative) =>
   `/thumbnails/${creative.file_id}.jpg?v=${encodeURIComponent(creative.tagged_at)}`
+
+/** Keeps the space of a picture free until it loads. Then the browser uses its real size. */
+export const pictureRatio = ({ shape }: Creative) =>
+  shape === "Other" ? undefined : `auto ${shape.replace(":", " / ")}`
