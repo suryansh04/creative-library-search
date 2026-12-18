@@ -2,26 +2,27 @@
 
 ## 1. AI tools
 
-| Tool | Use |
-| --- | --- |
-| Claude chat | Research and planning |
-| Claude Code | Wrote most of the code from my plan, and tested it |
-| ChatGPT | Made 3 test images and 1 upload image |
-| Claude Haiku 5.5 | Works inside the app: reads images and searches |
+| Tool | Model | Use |
+| --- | --- | --- |
+| Claude chat | Sonnet 5.5, high effort | Research and planning |
+| Claude Code | Opus 5.5, medium effort | Wrote most of the code from my plan, and tested it |
+| ChatGPT | GPT Image 2.6 | Made 3 test images and 1 upload image |
+| Claude API, inside the app | Haiku 5.5 | Reads each image, and reads each search |
 
 I made the decisions and checked the work at each milestone.
 
 ### Where AI helped
 
-- **Tags:** 99 of 99 checked tags were correct.
-- **Normal searches:** 10 of 10 worked, also with a spelling error such as "saurab kango".
-- **Speed:** I built and tested the app in the 2 days of the task.
+- **Tagging (Haiku 5.5):** nobody has to tag images by hand. Claude reads each image and writes its topic, instructor, date, offer and text. I checked 99 tags, and all 99 were correct.
+- **Searching (Haiku 5.5):** you type a normal sentence, and Claude changes it into exact filters. It corrects spelling, so "saurab kango" finds Saurabh Kango. All 10 normal searches worked.
+- **Building (Opus 5.5):** it wrote most of the code and 96 code tests. It also tested the page in a browser and found 12 bugs, for example a white page after a search in an empty library. So I finished and tested the app in the 2 days of the task.
+- **Planning (Sonnet 5.5):** it compared options with me, for example instant Drive alerts and a check every 30 seconds.
 
 ### Where AI failed
 
-- **Dates:** AI read "class on 2 april" as April 2027. The class was in 2026. Now code controls the year.
-- **Loose searches:** "For people who are scared of coding" does not always work. AI gives different related words each time. In my runs, 1 to 3 of 3 such searches passed.
-- **Planning:** AI started to write code before the plan was ready. Its first test searches were also too easy.
+- **Dates (Haiku 5.5):** I searched "class on 2 april". Claude guessed the year 2027, but the class was in 2026, so the search found nothing. Now Claude gives only the day and the month, and code checks every year.
+- **Loose searches (Haiku 5.5):** for "For people who are scared of coding", Claude guesses related words, such as "zero coding". It guesses different words each time, so sometimes it misses the correct image. In my runs, 1 to 3 of 3 such searches worked.
+- **Building (Opus 5.5):** it started to write code before I approved the plan. Its first test searches were too easy. Its README had two wrong steps. A test in a new copy of the project found them.
 
 ## 2. Running cost
 
