@@ -1,0 +1,17 @@
+Run on 18 December 2026 with the current version. Older runs are in the folder older.
+
+OK          tableu.jpg
+OK          react.jpg
+OK          magnific_in-img2-make-his-look-at-_2954967462.png
+OK          9master.png
+OK          image (91).png
+OK          image (31).png
+OK          image (26).png
+OK          genai.jpg
+OK          image (101).png
+OK          image (102).png
+OK          image (103).png
+
+Correct tags: 99 of 99
+Cost of 11 images: $0.00636
+Cost of 1,000 images: $0.58

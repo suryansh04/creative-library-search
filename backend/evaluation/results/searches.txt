@@ -1,0 +1,46 @@
+Run on 18 December 2026 with the current version. Older runs are in the folder older.
+
+PASS  1. 9:16 Data Science creative with instructor photo
+      Understood as: Shape: 9:16; Topic: Data Science; Person's photo: yes
+      Found: image (101).png
+PASS  2. saurab kango
+      Understood as: Instructor: Saurabh Kango
+      Found: image (91).png, tableu.jpg
+PASS  3. DS creative with a face
+      Understood as: Topic: Data Science; Person's photo: yes
+      Found: magnific_in-img2-make-his-look-at-_2954967462.png, 9master.png, genai.jpg, image (101).png
+PASS  4. pulkit testimonial
+      Understood as: Testimonial: yes; Instructor: Pulkit Aneja
+      Found: magnific_in-img2-make-his-look-at-_2954967462.png
+PASS  5. amazon instructor
+      Understood as: Instructor's company: Amazon
+      Found: magnific_in-img2-make-his-look-at-_2954967462.png, 9master.png
+PASS  6. classes between 1 March and 30 April 2026
+      Understood as: Class date: 1 March 2026 to 30 April 2026
+      Found: image (26).png, tableu.jpg, react.jpg, genai.jpg
+PASS  7. light image with a photo
+      Understood as: Person's photo: yes; Theme: light
+      Found: tableu.jpg, image (103).png, image (101).png
+PASS  8. dark creative without free guidance
+      Understood as: Free guidance: no; Theme: dark
+      Found: image (26).png, magnific_in-img2-make-his-look-at-_2954967462.png, 9master.png
+PASS  9. DSA course by Suryansh from 2026
+      Understood as: Topic: DSA; Class date: 1 January 2026 to 31 December 2026; Instructor: Suryansh Singh
+      Found: image (103).png
+PASS  10. devops masterclass
+      Understood as: Topic: DevOps and Cloud
+      Found: nothing
+FAIL  11. For people who are scared of coding
+      Understood as: Any of these words: beginners, no experience, new to coding, easy start, non-coders, fear of coding, absolute beginner, coding basics
+      Found: image (102).png, magnific_in-img2-make-his-look-at-_2954967462.png, image (91).png, 9master.png, image (101).png
+      Expected: magnific_in-img2-make-his-look-at-_2954967462.png, 9master.png
+PASS  12. How to get a job at a big tech company
+      Understood as: Any of these words: job placement, placement guarantee, get hired, hiring, interview prep, big tech, FAANG, tech jobs, job ready, resume, mock interview, job switch
+      Found: image (31).png, image (103).png, 9master.png
+PASS  13. How to build a chatbot that answers from company documents
+      Understood as: Any of these words: chatbot, RAG, retrieval augmented generation, LLM, vector database, embeddings, document Q&A, LangChain
+      Found: image (26).png
+
+Exact searches (only the correct images): 10 of 10 passed
+Loose searches (a correct image is first): 2 of 3 passed
+Average cost of one search: $0.000319
