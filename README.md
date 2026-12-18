@@ -156,11 +156,7 @@ backend/
   tests/          code tests
 frontend/
   src/            search page and animation
-docs/             research note, submission note, design
+docs/             research note, submission note
 ```
 
-Read more: [research note](docs/research-note.md) · [submission note](docs/submission-note.md) · [design](docs/design.md)
-
-## Credits
-
-[Watermelon UI](https://ui.watermelon.sh) (MIT). Nunito and Linden Hill fonts (SIL Open Font License). The design follows [mymind](https://mymind.com) and [Cosmos](https://www.cosmos.so). The creatives in the pictures are Scaler samples and my test images.
+Read more: [research note](docs/research-note.md) · [submission note](docs/submission-note.md)
