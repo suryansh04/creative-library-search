@@ -1,4 +1,6 @@
-# Submission note
+# Submission note: Creative Library Search
+
+Creative Library Search lets the Scaler creative team find old creatives in Google Drive with a simple sentence. This note covers the AI tools that I used, the running cost, one thing that I did not build, and my plan for one more week.
 
 ## 1. AI tools
 

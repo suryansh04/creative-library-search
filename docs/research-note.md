@@ -1,6 +1,6 @@
 # Research note: Creative Library Search
 
-I wrote this note before the build. I updated the tools part after it, and the last section shows what changed.
+Creative Library Search lets the Scaler creative team find old creatives in Google Drive with a simple sentence. I wrote this note before the build. I updated the tools part after it, and the last section shows what changed.
 
 ## Who it is for
 
