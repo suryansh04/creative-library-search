@@ -67,6 +67,8 @@ Tested with 11 images: 8 Scaler samples and 3 images that I made with ChatGPT.
 
 The searches, the correct answers and the saved outputs are in [`backend/evaluation`](backend/evaluation).
 
+I measured the search cost with 11 images. Each search also sends the list of instructor names to Claude, so a search costs a little more in a bigger library.
+
 ## How it works
 
 <picture>

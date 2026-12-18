@@ -31,7 +31,7 @@ I made the decisions and checked the work at each milestone.
 | 1,000 searches | About $0.33 ($0.30 to $0.39 in my runs) |
 | Google Drive and SQLite | Free |
 
-I calculated these costs from the real token use of 11 images and 13 searches.
+I calculated these costs from the real token use in my test runs, with 11 images and 25 test searches. Each search also sends the list of instructor names to Claude, so a search costs a little more in a bigger library.
 
 ## 3. One thing I did not build
 
