@@ -20,15 +20,15 @@ I made the decisions and checked the work at each milestone.
 ### Where AI failed
 
 - **Dates:** AI read "class on 2 april" as April 2027. The class was in 2026. Now code controls the year.
-- **Loose searches:** "For people who are scared of coding" does not always work. AI gives different related words each time. Only 1 or 2 of 3 such searches pass.
+- **Loose searches:** "For people who are scared of coding" does not always work. AI gives different related words each time. In my runs, 1 to 3 of 3 such searches passed.
 - **Planning:** AI started to write code before the plan was ready. Its first test searches were also too easy.
 
 ## 2. Running cost
 
 | Item | Cost |
 | --- | --- |
-| Tag 1,000 creatives | **About $0.60**, one time |
-| 1,000 searches | About $0.32 |
+| Tag 1,000 creatives | **About $0.60**, one time ($0.55 to $0.61 in my runs) |
+| 1,000 searches | About $0.33 ($0.30 to $0.39 in my runs) |
 | Google Drive and SQLite | Free |
 
 I calculated these costs from the real token use of 11 images and 13 searches.
