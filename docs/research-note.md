@@ -22,7 +22,7 @@ I looked at ready tools first, like Gemini in Drive and paid asset libraries. Bu
 - **SQLite:** it keeps the tags in one file, with no server.
 - **Search:** AI turns your sentence into filters, and code does the matching. So dates and names stay exact. For a search like "scared of coding", the AI adds words like "zero coding", and code looks for them in the tags and the image text.
 - **Typos:** the AI gets the saved names, so "saurab kango" finds Saurabh Kango.
-- **No embeddings:** they can miss words like "without", and the 10 normal searches passed without them.
+- **No search by meaning (embeddings):** it can treat "with" and "without" as the same. Exact filters passed all 10 normal searches.
 - **React and Watermelon UI:** for the search page.
 
 **Data:** the images and their Drive dates. I test with 8 Scaler samples and 3 images that I made with ChatGPT.
