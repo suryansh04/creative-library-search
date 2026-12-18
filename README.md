@@ -11,7 +11,7 @@
 ![SQLite](https://img.shields.io/badge/SQLite-003b57?style=flat-square&logo=sqlite&logoColor=white)
 ![Claude](https://img.shields.io/badge/Claude-Haiku_5.5-d97757?style=flat-square)
 
-**[Results](#results)** · **[How it works](#how-it-works)** · **[Run locally](#run-locally)** · **[Limits](#limits)**
+**[Demo video](https://www.loom.com/share/b463df0615d84b97b68700e64d2ee88e)** · **[Results](#results)** · **[How it works](#how-it-works)** · **[Run locally](#run-locally)** · **[Limits](#limits)**
 
 </div>
 
